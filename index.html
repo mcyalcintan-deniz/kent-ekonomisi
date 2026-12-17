@@ -1,0 +1,3382 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PLN 217 Kent Ekonomisi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: plan paftası gibi; solda lejant/dizin şeridi, sağda 68ch okuma sütunu, her dersin başında pafta başlık kutusu */
+:root{
+  --paper:#f6f7f5; --panel:#eceee9; --ink:#1b2430; --muted:#5b6573; --line:#d4d8d0;
+  --accent:#c2410c; --accent-soft:#fbe6dc; --blue:#1d4ed8; --card:#ffffff;
+  --f-head:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --side:272px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#13171c; --panel:#1a1f26; --ink:#e4e7eb; --muted:#9aa3ae; --line:#2c333c;
+  --accent:#fb8a55; --accent-soft:#3a2219; --blue:#8fb0ff; --card:#1c222a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#13171c; --panel:#1a1f26; --ink:#e4e7eb; --muted:#9aa3ae; --line:#2c333c;
+  --accent:#fb8a55; --accent-soft:#3a2219; --blue:#8fb0ff; --card:#1c222a; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--f-body);-webkit-text-size-adjust:100%}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* üst şerit (yalnız dar ekran) */
+.topbar{display:none;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--panel);border-bottom:1px solid var(--line);
+  padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  align-items:center;gap:12px}
+.topbar b{font:600 15px/1.2 var(--f-head);letter-spacing:.02em}
+.topbar button{font:500 13px var(--f-mono);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer}
+
+.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;background:var(--panel);border-right:1px solid var(--line);
+  padding:28px 20px 40px max(20px,env(safe-area-inset-left,0px))}
+.brand{font:700 13px/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.brand-t{font:700 26px/1.05 var(--f-head);margin:6px 0 4px}
+.brand-s{font-size:13px;color:var(--muted);margin:0 0 22px}
+nav ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+nav a.sec{display:grid;grid-template-columns:62px 1fr;gap:6px;align-items:baseline;text-decoration:none;color:var(--ink);padding:8px 8px;border-radius:4px;border-left:3px solid transparent}
+nav a.sec:hover{background:var(--card)}
+nav a.sec.on{background:var(--card);border-left-color:var(--accent)}
+nav a.sec small{font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+nav a.sec span{font:600 15px/1.25 var(--f-head)}
+.subtoc{list-style:none;margin:4px 0 10px 14px;padding:0 0 0 12px;border-left:1px solid var(--line);display:grid;gap:1px}
+.subtoc a{display:block;font-size:13px;line-height:1.35;color:var(--muted);text-decoration:none;padding:4px 6px;border-radius:3px}
+.subtoc a:hover{color:var(--ink);background:var(--card)}
+.legend{margin-top:28px;padding-top:16px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);display:grid;gap:8px}
+.legend .row{display:flex;gap:8px;align-items:center}
+.sw{width:22px;height:0;border-bottom:2px dotted var(--accent);flex:none}
+.theme{margin-top:16px;font:500 12px var(--f-mono);background:none;border:1px solid var(--line);color:var(--muted);border-radius:4px;padding:5px 9px;cursor:pointer}
+
+main{min-width:0;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.chapter{max-width:72ch;margin:0 auto}
+
+/* pafta başlık kutusu */
+.titleblock{display:grid;grid-template-columns:repeat(4,auto);border:1.5px solid var(--ink);margin-bottom:22px;font:500 11px/1.3 var(--f-mono);text-transform:uppercase;letter-spacing:.08em}
+.titleblock div{padding:7px 10px;border-right:1px solid var(--ink)}
+.titleblock div:last-child{border-right:0}
+.titleblock em{display:block;font-style:normal;color:var(--muted);font-size:10px}
+.titleblock strong{font-weight:500}
+
+h1,h2,h3,h4{font-family:var(--f-head);text-wrap:balance;line-height:1.15}
+.chapter h1{font-size:clamp(30px,4.6vw,44px);font-weight:700;margin:0 0 18px;letter-spacing:-.005em}
+.chapter h2{font-size:26px;font-weight:700;margin:52px 0 12px;padding-top:14px;border-top:1.5px solid var(--ink)}
+.chapter h3{font-size:20px;font-weight:600;margin:34px 0 8px}
+.chapter h4{font-size:17px;font-weight:600;margin:26px 0 6px;color:var(--muted)}
+.chapter p,.chapter li{hyphens:auto}
+.chapter ul,.chapter ol{padding-left:1.3em}
+.chapter li{margin:4px 0}
+blockquote{margin:22px 0;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 4px 4px 0}
+blockquote p{margin:6px 0}
+.lede{font-size:17px;color:var(--muted)}
+
+.tw{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font:600 13px/1.3 var(--f-head);text-transform:uppercase;letter-spacing:.04em;background:var(--panel)}
+tr:last-child td{border-bottom:0}
+
+figure{margin:28px 0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px}
+figure img{display:block;width:100%;height:auto;border-radius:2px;cursor:zoom-in;background:#fff}
+figcaption{font:13px/1.45 var(--f-body);color:var(--muted);margin-top:10px}
+figcaption::before{content:"";display:inline-block;width:8px;height:8px;background:var(--accent);margin-right:8px;vertical-align:1px}
+
+/* sözlük terimleri */
+strong.term{text-decoration:underline dotted var(--accent) 2px;text-underline-offset:3px;cursor:help}
+.tip{position:fixed;z-index:50;max-width:min(340px,calc(100vw - 32px));background:var(--ink);color:var(--paper);font-size:13.5px;line-height:1.45;padding:10px 12px;border-radius:4px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.tip b{display:block;font-family:var(--f-head);font-size:14px;margin-bottom:3px}
+.tip a{color:var(--accent-soft)}
+
+.gtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 8px;position:sticky;top:0;background:var(--paper);padding:10px 0;z-index:5}
+#gq{flex:1 1 260px;min-width:0;font:16px var(--f-body);padding:10px 12px;border:1.5px solid var(--ink);border-radius:4px;background:var(--card);color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:500 12px var(--f-mono);padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.gcount{font:12px var(--f-mono);color:var(--muted)}
+.glist{margin:0;display:grid;gap:0}
+.glist .g{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.glist dt{font:600 17px/1.25 var(--f-head)}
+.glist dd{margin:0;grid-column:1/-1;color:var(--ink)}
+.badge{font:500 11px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--accent);align-self:start;white-space:nowrap}
+.g.flash{background:var(--accent-soft)}
+mark{background:var(--accent-soft);color:inherit;padding:0 1px}
+
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:64px;padding-top:18px;border-top:1.5px solid var(--ink);flex-wrap:wrap}
+.pager a{text-decoration:none;color:var(--ink);display:grid;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--card);min-width:0;max-width:100%}
+.pager a small{font:500 11px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.pager a span{font:600 16px var(--f-head)}
+.pager .nx{margin-left:auto;text-align:right}
+
+.lb{position:fixed;inset:0;z-index:60;background:rgba(10,14,20,.88);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:zoom-out}
+.lb img{max-width:100%;max-height:100%;background:#fff;border-radius:3px}
+
+@media (max-width:900px){
+  .topbar{display:flex}
+  .shell{grid-template-columns:minmax(0,1fr)}
+  aside{position:fixed;inset:0 auto 0 0;width:min(86vw,320px);z-index:30;transform:translateX(-102%);transition:transform .2s;padding-top:calc(24px + env(safe-area-inset-top,0px));box-shadow:0 0 40px rgba(0,0,0,.2)}
+  body.nav-open aside{transform:none}
+  main{padding-block:24px 64px}
+  .titleblock{grid-template-columns:1fr 1fr}
+  .titleblock div:nth-child(2){border-right:0}
+  .titleblock div:nth-child(-n+2){border-bottom:1px solid var(--ink)}
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* açılış (kapak) */
+.hero{margin:0 0 48px;padding:8px 0 32px;border-bottom:1.5px solid var(--ink)}
+.hero .kicker{font:500 12px/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.hero h1.hero-t{font:700 clamp(48px,9vw,92px)/.95 var(--f-head);letter-spacing:-.015em;margin:0 0 22px}
+.hero .hero-note{font-size:18px;line-height:1.6;margin:0 0 10px}
+.hero .hero-sign{font:500 13px var(--f-mono);color:var(--muted);margin:0 0 26px}
+.hero ol.hero-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hero-cards a{display:grid;gap:6px;height:100%;padding:14px 14px 16px;border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:4px;background:var(--card);color:var(--ink);text-decoration:none}
+.hero-cards a:hover{border-color:var(--ink);border-top-color:var(--accent)}
+.hero-cards small{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hero-cards span{font:600 18px/1.2 var(--f-head)}
+@media (max-width:640px){.hero ol.hero-cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="topbar"><button type="button" id="menu" aria-controls="side" aria-expanded="false">Dizin</button><b id="topt">PLN 217 Kent Ekonomisi</b></div>
+<div class="shell">
+<aside id="side">
+  <div class="brand">PLN 217 · MSGSÜ ŞBP</div>
+  <div class="brand-t">Kent Ekonomisi</div>
+  <p class="brand-s">Prof. Dr. Murat Cemal Yalçıntan'ın oturumları · ders notu ve kavram sözlüğü</p>
+  <nav aria-label="Bölümler"><ol id="nav"></ol></nav>
+  <div class="legend">
+    <div class="row"><span class="sw"></span>Sözlükte tanımı olan kavram</div>
+    <div class="row">Görsellere tıklayınca büyür. "Temsili" işaretli şekiller gerçek veri değildir.</div>
+    <div class="row">Sürüm 1 · Kasım 2026</div>
+  </div>
+  <button type="button" class="theme" id="theme">Açık / koyu</button>
+</aside>
+<main id="main">
+<section class="chapter" id="sec-giris" data-sec="giris" data-label="Giriş" data-sub="Bu notlar nasıl okunmalı?" hidden>
+<header class="hero">
+<p class="kicker">PLN 217 · MSGSÜ Şehir ve Bölge Planlama</p>
+<h1 class="hero-t">Kent Ekonomisi</h1>
+<p class="hero-note">Kent Ekonomisi dersi kapsamında üç konu tarafımdan anlatılıyor: ekonomik büyüme, kalkınma ve küçülme; yer seçimi; iktisat ile planlama arasındaki ilişki. Bu sitedeki notlar, kavram sözlüğü ve kaynakça bu üç derse aittir. Dersin diğer haftalarını farklı hocalarımız anlatıyor; onlara burada yalnızca köprü kuruyoruz.</p>
+<p class="hero-sign">Prof. Dr. Murat Cemal Yalçıntan</p>
+<ol class="hero-cards">
+<li><a href="#ders-1"><small>Ders 1</small><span>Büyüme, kalkınma ve küçülme</span></a></li>
+<li><a href="#ders-2"><small>Ders 2</small><span>Yer seçimi</span></a></li>
+<li><a href="#ders-3"><small>Ders 3</small><span>İktisat–planlama ilişkisi</span></a></li>
+</ol>
+</header>
+<h1 id="giris--giriş-bu-notlar-nasil-okunmali">GİRİŞ: BU NOTLAR NASIL
+OKUNMALI?</h1>
+<p>Bu ders notu, PLN 217 Kent Ekonomisi dersinin Prof. Dr. Murat Cemal
+Yalçıntan tarafından yürütülen üç oturumunu tek bir metinde toplar.
+Dersin diğer haftaları (kentsel rant, yığılma ekonomileri,
+erişilebilirlik, istihdam, iklim ve ekonomi) farklı öğretim üyelerince
+anlatılır; bu notlarda o konulara yalnızca köprü kurmak için
+değiniyoruz.</p>
+<p>Üç oturum aynı soruya üç farklı ölçekten bakar: <strong>Ekonomik
+süreçler kenti nasıl biçimlendirir ve plancı bu süreçlerin neresinde
+durur?</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Oturum</th>
+<th>Temel soru</th>
+<th>Anahtar kavramlar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ders 1 · Büyüme, kalkınma, küçülme</td>
+<td>Büyümek kalkınmak mıdır? Kentler büyümeden gelişebilir mi?</td>
+<td>GSYH, kalkınma, dışsallık, neoliberal şehircilik, büyüme makinesi,
+gezegensel sınırlar, küçülme</td>
+</tr>
+<tr class="even">
+<td>Ders 2 · Yer seçimi</td>
+<td>Ekonomik faaliyetler ve haneler neden oraya yerleşir?</td>
+<td>Lokasyon rantı, teklif rantı, eşik ve menzil, yığılma ekonomileri,
+kentler hiyerarşisi</td>
+</tr>
+<tr class="odd">
+<td>Ders 3 · İktisat ve planlama</td>
+<td>Çizdiğimiz çizginin faturası kime kesilir?</td>
+<td>Fırsat maliyeti, piyasa başarısızlığı, Fordizm, küreselleşme,
+kentsel rant, değer artışı</td>
+</tr>
+</tbody>
+</table>
+<p>Oturumlar birbirine bağlıdır. Ders 1’de tanıştığımız
+<strong>dışsallık</strong> kavramı, Ders 2’de yer seçimi kararlarının
+bedelini, Ders 3’te ise planlamanın iktisadi gerekçesini açıklar. Ders
+1’deki <strong>büyüme makinesi</strong> ve <strong>neoliberal
+şehircilik</strong>, Ders 3’teki <strong>rant</strong> tartışmasının
+arka planıdır. Ders 2’deki <strong>teklif rantı</strong>, Ders 3’te bir
+plan kararının neden arsa değerini artırdığını anlatır. Metin içinde bu
+bağlantıları “(bkz. Ders 1, 1.2)” gibi göndermelerle işaretledik.</p>
+<p><strong>Notları kullanırken:</strong></p>
+<ul>
+<li>Her dersin başında öğrenme çıktıları, sonunda ana mesajlar ve
+tartışma soruları yer alır. Dersten önce öğrenme çıktılarını, dersten
+sonra tartışma sorularını okuyun.</li>
+<li><strong>Kalın</strong> yazılan kavramların kısa tanımlarını notun
+sonundaki <strong>Kavram Sözlüğü</strong>’nde bulabilirsiniz. Sözlük,
+ders web sitesinde aranabilir biçimde de yer alır ve dönem boyunca
+güncellenir.</li>
+<li>“Temsili” olarak işaretlenen şekil ve sayılar bir mantığı anlatmak
+için çizilmiştir; gerçek veri değildir.</li>
+<li>Kaynaklar APA 7 biçimindedir. Metinde (Yazar, yıl) biçiminde
+gösterilen her kaynağın tam künyesi notun sonundaki Kaynakça’dadır.</li>
+</ul>
+
+</section>
+<section class="chapter" id="sec-ders-1" data-sec="ders-1" data-label="Ders 1" data-sub="Büyüme, kalkınma ve küçülme" hidden>
+<h1 id="ders-1--ders-1-büyüme-kalkinma-ve-küçülme">DERS 1 · BÜYÜME, KALKINMA VE
+KÜÇÜLME</h1>
+<p>Bu ders, “büyüme” ile “kalkınma”nın aynı şey olmadığını, bu ayrımın
+kentleri ve planlamayı nasıl biçimlendirdiğini ve sınırsız büyümeye
+karşı geliştirilen küçülme (<em>degrowth</em>) yaklaşımının kentsel
+karşılıklarını tartışır.</p>
+<figure>
+<img loading="lazy" src="fig/bk00_infografik.jpeg"
+alt="Genel bakış infografiği (NotebookLM ile üretilmiştir; alt kısımdaki İstanbul yüzdeleri kaynaksızdır, tartışma için kullanınız)" />
+<figcaption aria-hidden="true">Genel bakış infografiği (NotebookLM ile
+üretilmiştir; alt kısımdaki İstanbul yüzdeleri kaynaksızdır, tartışma
+için kullanınız)</figcaption>
+</figure>
+<h2 id="ders-1--dersin-amacı-ve-öğrenme-çıktıları">Dersin amacı ve öğrenme
+çıktıları</h2>
+<p>Ders üç bölümden oluşur:</p>
+<p>(1) büyüme ve kalkınma kavramları ile kalkınma kuramları,</p>
+<p>(2) bu paradigmaların kentlere ve mekânsal planlamaya
+yansımaları,</p>
+<p>(3) büyümenin ekolojik sınırları ve küçülme yaklaşımı.</p>
+<p>Dersin sonunda şunları yapabilmeniz beklenir:</p>
+<ol type="1">
+<li><p>Ekonomik büyüme ile ekonomik kalkınmayı tanım, ölçüt ve amaç
+bakımından ayırt etmek.</p></li>
+<li><p>Başlıca kalkınma kuramlarını (Rostow, yapısal değişim,
+bağımlılık, sürdürülebilir kalkınma) tarihsel bağlamları ve
+eleştirileriyle açıklamak; kalkınmanın bölgesel boyutunu
+tartışmak.</p></li>
+<li><p>Bütüncül (kapsamlı) planlama ile neoliberal/stratejik planlama
+anlayışlarını karşılaştırmak ve Türkiye kentlerinden örneklerle
+tartışmak.</p></li>
+<li><p>Gezegensel sınırlar ve entropi kavramları üzerinden büyümenin
+ekolojik sınırlarını değerlendirmek.</p></li>
+<li><p>Küçülme yaklaşımının ilkelerini, kentsel uygulamalarını ve bu
+yaklaşıma yöneltilen eleştirileri tartışmak.</p></li>
+</ol>
+<blockquote>
+<p><strong>Açılış sorusu: Türkiye ekonomisi büyüyor mu? Türkiye
+kalkınıyor mu? Bu iki soru aynı şeyi mi soruyor?</strong></p>
+</blockquote>
+<h2 id="ders-1--birinci-bölüm-büyüme-kalkınma-ve-kalkınma-kuramları">Birinci
+bölüm: Büyüme, kalkınma ve kalkınma kuramları</h2>
+<h3 id="ders-1--temel-kavramlar">1.1 Temel kavramlar</h3>
+<p>Büyüme üretimin hacmindeki artışı ölçer; kalkınma ise bu artışın
+kime, nasıl ve hangi bedelle ulaştığını sorar.</p>
+<p><strong>Ekonomik büyüme</strong>, bir ekonomide belirli bir dönemde
+üretilen mal ve hizmetlerin toplam değerinin artışıdır ve genellikle
+Gayrisafi Yurt İçi Hasıla (GSYH) artışıyla ölçülür.</p>
+<ul>
+<li><p><strong>GSYH:</strong> Üretilen tüm mal ve hizmetlerin
+değerinden, bunların üretiminde kullanılan ara malların[^1] değerinin
+çıkarılmasıyla elde edilen değerdir (TÜİK, 2024).</p></li>
+<li><p><strong>Kişi başına GSYH:</strong> Cari fiyatlarla GSYH’nin yıl
+ortası nüfusa bölünmesiyle elde edilir (TÜİK, 2024). Ortalama bir
+değerdir; gelirin nasıl dağıldığı hakkında bilgi vermez.</p></li>
+<li><p><strong>Reel ve nominal büyüme:</strong> Nominal değerler fiyat
+artışlarını da içerir; reel büyüme enflasyondan arındırılmış üretim
+artışını gösterir. Dolar cinsinden seriler ayrıca döviz kurundan
+etkilenir.</p></li>
+</ul>
+<p>Büyüme ölçütü “daha fazla fabrika, konut, otomobil ve hizmet üretildi
+mi?” sorusunu yanıtlar. Üretimin nasıl ve kimin için arttığını
+sormaz.</p>
+<p><strong>Ekonomik kalkınma</strong>, üretim artışının yanı sıra yaşam
+kalitesinin, gelir dağılımının, fırsat eşitliğinin, kurumların
+işleyişinin ve çevresel koşulların iyileşmesini kapsayan çok boyutlu bir
+dönüşümdür. Amartya Sen’in (1999) yaklaşımında kalkınma, insanların
+değer verdikleri yaşamı sürebilme özgürlüklerinin (yeterliklerinin)
+genişlemesidir. UNDP’nin 1990’dan beri yayımladığı İnsani Gelişme
+Endeksi (İGE) bu anlayışın ölçüme yansımasıdır.</p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 37%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Ekonomik büyüme</th>
+<th>Ekonomik kalkınma</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Temel soru</td>
+<td>“Pasta büyüdü mü?”</td>
+<td>“Pasta nasıl paylaşıldı, kime yaradı?”</td>
+</tr>
+<tr class="even">
+<td>Odak</td>
+<td>Nicelik: üretim hacmi</td>
+<td>Nitelik: yaşam kalitesi, adalet, kurumlar</td>
+</tr>
+<tr class="odd">
+<td>Başlıca ölçüt</td>
+<td>GSYH, kişi başına GSYH</td>
+<td>İGE, gelir dağılımı, yoksulluk, çevre göstergeleri</td>
+</tr>
+<tr class="even">
+<td>Kapsam</td>
+<td>Ekonomik boyut</td>
+<td>Ekonomik + sosyal + çevresel + kurumsal boyutlar</td>
+</tr>
+<tr class="odd">
+<td>Ekonomik boyutta</td>
+<td>Üretim, gelir, yatırım artışı</td>
+<td>İstihdamın niteliği, gelirin dağılımı</td>
+</tr>
+<tr class="even">
+<td>Sosyal boyutta</td>
+<td>Doğrudan ilgilenmez</td>
+<td>Eğitim, sağlık, eşitlik, adalet</td>
+</tr>
+<tr class="odd">
+<td>Çevresel boyutta</td>
+<td>Çevresel maliyetler hesaba girmez (dışsallık)</td>
+<td>Doğal kaynaklar, temiz hava, yeşil alan, sürdürülebilirlik</td>
+</tr>
+<tr class="even">
+<td>Zaman ufku</td>
+<td>Çoğunlukla yıllık/kısa dönem</td>
+<td>Uzun dönem, gelecek kuşaklar</td>
+</tr>
+</tbody>
+</table>
+<p>Kalkınma büyümeyi dışlamaz: özellikle düşük gelirli ülkelerde büyüme,
+kalkınmanın önemli bir koşulu olabilir. Özetle <strong>kalkınma = büyüme
++ refahın dağılımı + toplumsal adalet + çevresel
+sürdürülebilirlik</strong> didaktik formülüyle kısaltılabilir; ancak bu
+bileşenlerin birbiriyle çelişebileceğini akılda tutmak gerekir (bkz. 1.4
+ve 3.5).</p>
+<h3 id="ders-1--büyüme-kalkınma-değildir-dışsallıklar">1.2 Büyüme kalkınma
+değildir: Dışsallıklar</h3>
+<p>GSYH, piyasada fiyatlanmayan maliyet ve faydaları görmez; “büyüme ≠
+kalkınma” tezinin iktisat dilindeki karşılığı budur.</p>
+<p><strong>Dışsallık (externality)</strong>, bir ekonomik faaliyetin, o
+faaliyetin tarafı olmayan üçüncü kişilere ya da topluma piyasa fiyatına
+yansımayan bir maliyet ya da fayda yüklemesidir. Hava kirliliği, orman
+kaybı ve trafik sıkışıklığı negatif; toplu taşımanın kent genelinde
+havayı temizlemesi pozitif dışsallık örneğidir. Hatta bir ormanın
+kesilmesi ya da trafik kazalarının yarattığı sağlık harcamaları GSYH’yi
+artırabilir.</p>
+<p><strong>İki senaryo</strong></p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 45%" />
+<col style="width: 41%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Senaryo 1: Yeni bir köprü</th>
+<th>Senaryo 2: Toplu taşıma ağının genişlemesi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GSYH’ye etkisi</td>
+<td>Artırır (inşaat, ulaştırma)</td>
+<td>Artırır (inşaat, hizmet)</td>
+</tr>
+<tr class="even">
+<td>Kim yararlanıyor?</td>
+<td>Ağırlıkla otomobil sahipleri</td>
+<td>Düşük gelirliler dahil geniş kesimler; işe erişim kolaylaşır</td>
+</tr>
+<tr class="odd">
+<td>Çevresel etki</td>
+<td>Kuzey ormanları gibi doğal alanların kaybı, yeni yapılaşma
+baskısı</td>
+<td>Hava kirliliğinin ve karbon salımının azalması</td>
+</tr>
+<tr class="even">
+<td>Trafik sorunu</td>
+<td>Uzun dönemde çözülmeyebilir (yeni yol yeni trafik üretir)</td>
+<td>Otomobil bağımlılığını azaltabilir</td>
+</tr>
+</tbody>
+</table>
+<p>Senaryoları değerlendirmek için dört ölçüt önerilebilir:
+<strong>maliyet-fayda</strong>, <strong>adalet</strong> (kim kazanıyor,
+kim kaybediyor), <strong>ekolojik etki</strong> ve <strong>gelecek
+kuşaklar</strong>.</p>
+<blockquote>
+<p><strong>Uyarı:</strong> Bu senaryolar “köprü kötü, toplu taşıma iyi”
+diye okunmamalıdır. Asıl fark yatırımın türünden çok planlama ve dağılım
+mantığındadır. Doğru yerde ve doğru amaçla planlanan bir köprü
+kalkınmaya katkı verebilir; fiyat, erişilebilirlik ve kalite koşulları
+sağlanmayan bir toplu taşıma yatırımı ise kalkınma getirmeyebilir.</p>
+</blockquote>
+<h3 id="ders-1--ölçme-gsyhnin-ötesi">1.3 Ölçme: GSYH’nin ötesi</h3>
+<p>Neyi ölçersek onu yönetiriz; bu nedenle büyüme-kalkınma tartışması
+bir ölçüm tartışmasıdır da.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 34%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Gösterge</th>
+<th>Neyi ölçer?</th>
+<th>Sınırlılığı</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GSYH / kişi başına GSYH</td>
+<td>Piyasa üretiminin hacmi</td>
+<td>Dağılımı, ücretsiz emek ve bakımı, çevresel tahribatı görmez</td>
+</tr>
+<tr class="even">
+<td>İnsani Gelişme Endeksi (UNDP)</td>
+<td>Sağlık (doğuşta beklenen yaşam süresi), eğitim (öğrenim süreleri),
+gelir (kişi başına GSMH, SAGP)</td>
+<td>Eşitsizliğe ve çevreye duyarsız; bu nedenle eşitsizliğe göre
+düzeltilmiş ve gezegensel baskıya göre düzeltilmiş sürümleri
+geliştirilmiştir</td>
+</tr>
+<tr class="odd">
+<td>Gini katsayısı</td>
+<td>Gelir dağılımındaki eşitsizlik</td>
+<td>Tek başına refah düzeyini göstermez</td>
+</tr>
+<tr class="even">
+<td>OECD Daha İyi Yaşam Endeksi</td>
+<td>Konut, gelir, iş, eğitim, çevre, sağlık, iş-yaşam dengesi gibi 11
+boyut</td>
+<td>Yalnızca OECD ve ortak ülkeleri kapsar</td>
+</tr>
+<tr class="odd">
+<td>Kişi başına ekolojik ayak izi / malzeme ayak izi</td>
+<td>Kaynak kullanımının biyofiziksel boyutu</td>
+<td>Refahı değil, baskıyı ölçer</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Açılış sorusuna dönüş:</strong> Aşağıdaki grafik Türkiye’de
+kişi başına GSYH’nin dolar cinsinden seyrini gösterir. Bu eğri neyi
+gösteriyor, neyi göstermiyor? Aynı dönemde gelir dağılımı, orman
+alanları ve hava kalitesi nasıl değişti?</p>
+</blockquote>
+<figure>
+<img loading="lazy" src="fig/bk01_v4.png"
+alt="Şekil 1.1 · Türkiye’de kişi başına GSYH (cari ABD $), 2000–2025. Kaynak: Dünya Bankası, WDI (FRED serisi PCAGDPTRA646NWDB)" />
+<figcaption aria-hidden="true">Şekil 1.1 · Türkiye’de kişi başına GSYH
+(cari ABD $), 2000–2025. Kaynak: Dünya Bankası, WDI (FRED serisi
+PCAGDPTRA646NWDB)</figcaption>
+</figure>
+<p>Dolar cinsinden seri, kur hareketleri nedeniyle reel üretimdeki
+değişimden farklı seyredebilir: örneğin 2013–2020 döneminde dolar bazlı
+kişi başı gelir düşerken reel GSYH büyümeye devam etmiştir. Hangi
+serinin seçildiği, “büyüdük mü?” sorusunun yanıtını bile değiştirebilir;
+“kalkındık mı?” sorusu ise bu grafikle yanıtlanamaz.</p>
+<p>Kalkınma göstergeleri farklı bir tablo çizer. Türkiye’nin İnsani
+Gelişme Endeksi 2023 verisiyle 0,853’tür ve ülke “çok yüksek insani
+gelişme” grubunda 193 ülke içinde 51. sıradadır (UNDP, 2025). Gelir
+dağılımında ise Gini katsayısı 0,410’dur; en yüksek gelirli %20 toplam
+gelirin %48’ini, en düşük gelirli %20 ise yalnızca %6,4’ünü alır (TÜİK,
+Gelir ve Yaşam Koşulları Araştırması 2025, 2024 gelirleri). Başka bir
+deyişle en zengin beşte birlik dilim, en yoksul beşte birlik dilimin
+yaklaşık 7,5 katı gelir elde eder.</p>
+<h3 id="ders-1--kalkınma-kuramlarının-tarihsel-gelişimi">1.4 Kalkınma
+kuramlarının tarihsel gelişimi</h3>
+<p>Kalkınma iktisadı, her dönemin ekonomik ve siyasal koşullarını
+yansıtan farklı kuramlar üzerinden şekillenmiştir: modernleşmeci aşamalı
+büyüme modeli, yapısal değişim kuramları, bağımlılık kuramı ve
+sürdürülebilir kalkınma.</p>
+<figure>
+<img loading="lazy" src="fig/bk02_v4.png"
+alt="Şekil 1.2 · Kalkınma kuramlarının tarihsel gelişimi" />
+<figcaption aria-hidden="true">Şekil 1.2 · Kalkınma kuramlarının
+tarihsel gelişimi</figcaption>
+</figure>
+<p>Kuramlar soldan sağa okunduğunda, büyümeyi kalkınmayla özdeşleştiren
+anlayıştan büyümenin kendisini sorgulayan yaklaşımlara doğru bir kayma
+görülür.</p>
+<h4 id="ders-1--rostowun-aşamalı-büyüme-modeli-1950lerin-sonu">Rostow’un aşamalı
+büyüme modeli (1950’lerin sonu)</h4>
+<p>Walt W. Rostow’un 1960’ta yayımlanan <em>The Stages of Economic
+Growth: A Non-Communist Manifesto</em> adlı kitabı, bütün toplumların
+aynı “merdiveni” tırmanacağını varsayar. Model, ABD ve Batı Avrupa’nın
+tarihsel deneyimini kalkınmanın genel örneği kabul eder; kitabın alt
+başlığı da modelin Soğuk Savaş bağlamını açıkça gösterir. Beş aşama
+şunlardır:</p>
+<ol type="1">
+<li><p><strong>Geleneksel toplum:</strong> Ekonomi büyük ölçüde tarıma
+dayanır.</p></li>
+<li><p><strong>Kalkışa hazırlık:</strong> Modernleşme başlar,
+sanayileşmenin koşulları oluşur.</p></li>
+<li><p><strong>Kalkış (take-off):</strong> Sanayi hızla büyür, ekonomik
+gelişme ivme kazanır.</p></li>
+<li><p><strong>Olgunlaşma:</strong> Ekonomi çeşitlenir, teknolojik
+kapasite gelişir.</p></li>
+<li><p><strong>Yüksek kitle tüketimi:</strong> Refah düzeyi yükselir,
+kitlesel tüketim yaygınlaşır.</p></li>
+</ol>
+<figure>
+<img loading="lazy" src="fig/bk03_v4.png"
+alt="Şekil 1.3 · Rostow’un aşamalı büyüme modeli" />
+<figcaption aria-hidden="true">Şekil 1.3 · Rostow’un aşamalı büyüme
+modeli</figcaption>
+</figure>
+<p>Modelin temel sorunu, ülkelerin tarihsel koşulları, doğal kaynakları,
+toplumsal yapıları, siyasal kurumları ve dünya ekonomisindeki konumları
+birbirinden farklı olduğu halde hepsinin aynı yolu izleyebileceğini
+varsaymasıdır. Ayrıca modelin son basamağı olan “yüksek kitle tüketimi”,
+Bölüm 3’te tartışacağımız ekolojik sınırlar açısından sorunlu bir
+hedeftir.</p>
+<blockquote>
+<p><strong>Tartışma:</strong> Herkes aynı merdiveni mi tırmanıyor?
+Türkiye’nin tarihsel koşulları ABD ile aynı mı? Dünya nüfusunun tamamı
+“yüksek kitle tüketimi” aşamasına ulaşabilir mi?</p>
+</blockquote>
+<h4 id="ders-1--yapısal-değişim-kuramları-19501960lar">Yapısal değişim kuramları
+(1950–1960’lar)</h4>
+<p>Bu kuramlara göre kalkınma, ekonominin yapısının dönüşmesidir.
+Dönüşümün üç temel boyutu vardır:</p>
+<p>(1) üretim yapısının tarımdan sanayiye kayması, (2) nüfusun kırdan
+kente hareketi, (3) modern kurumların oluşması. Arthur Lewis’in (1954)
+düşük verimli geleneksel sektörden modern sektöre emek aktarımını
+anlatan iki sektörlü modeli bu yaklaşımın bilinen örneğidir. Türkiye’de
+bu süreç 1950–1980 arasında hızla yaşanmış; kırdan kente büyük göç
+dalgaları, gecekondulaşma ve hızlı kentleşme bu dönüşümün mekânsal yüzü
+olmuştur.</p>
+<h4 id="ders-1--bağımlılık-kuramı-19601970ler">Bağımlılık kuramı
+(1960–1970’ler)</h4>
+<p>Bağımlılık kuramı 1950–1960’larda Latin Amerika’da (Prebisch’in
+1950’de BM Latin Amerika Ekonomik Komisyonu için yaptığı merkez-çevre
+çözümlemesinden beslenerek; Frank, 1966; Amin, 1976; Cardoso ve Faletto,
+1979) şekillenmiş, 1970’lerde en etkili dönemini yaşamıştır. Kurama göre
+dünya ekonomisi <strong>merkez</strong> ve <strong>çevre</strong>
+ülkeler arasında eşitsiz biçimde bölünmüştür. Merkez ülkeler
+sanayileşmiş, ileri teknolojiye sahip ve dünya ekonomisini
+yönlendirebilen ülkelerdir; çevre ülkeler ise hammadde ve ucuz emek
+sağlayan, düşük katma değerli sektörlerde uzmanlaşmış ülkelerdir. Temel
+sav, çevre ülkelerin büyüseler bile bu yapısal konum nedeniyle merkeze
+bağımlı kalacağıdır.</p>
+<p>Türkiye açısından bağımlılık en açık biçimde enerji ve teknoloji
+alanlarında görülür: petrol ve doğal gaz ihtiyacının büyük bölümünün
+ithalatla karşılanması ve ileri teknolojinin önemli ölçüde dışarıdan
+alınması cari açığı büyütebilir, ekonomik karar alanını daraltabilir ve
+kalkınmayı dış koşullara duyarlı hale getirebilir. Bu çerçeveden
+önerilen politikalar arasında yenilenebilir enerji yatırımları, enerji
+verimliliği, Ar-Ge desteği ve yüksek katma değerli yerli teknoloji
+üretimi sayılabilir.</p>
+<figure>
+<img loading="lazy" src="fig/bk04_v4.png"
+alt="Şekil 1.4 · Bağımlılık kuramında merkez-çevre ilişkisi" />
+<figcaption aria-hidden="true">Şekil 1.4 · Bağımlılık kuramında
+merkez-çevre ilişkisi</figcaption>
+</figure>
+<h4 id="ders-1--sürdürülebilir-kalkınma-1987-ve-sonrası">Sürdürülebilir kalkınma
+(1987 ve sonrası)</h4>
+<p>Brundtland Raporu (<em>Our Common Future</em>, 1987), sürdürülebilir
+kalkınmayı bugünün ihtiyaçlarını, gelecek kuşakların kendi ihtiyaçlarını
+karşılama olanağından ödün vermeden karşılayan kalkınma olarak tanımlar.
+1990’lardan itibaren kavram üç boyut etrafında biçimlenmiştir; her proje
+ve politika için üç soru birlikte sorulur:</p>
+<ol type="1">
+<li><p><strong>Ekonomik boyut:</strong> Uygulanabilir ve devam
+ettirilebilir mi?</p></li>
+<li><p><strong>Sosyal boyut:</strong> Toplumun tüm kesimlerine adil
+biçimde yarar sağlıyor mu?</p></li>
+<li><p><strong>Çevresel boyut:</strong> Doğal kaynakları koruyor,
+gelecek kuşaklara yaşanabilir bir dünya bırakıyor mu?</p></li>
+</ol>
+<p><strong>Eleştirel yaklaşımlar</strong></p>
+<ul>
+<li><p><strong>Kavramsal belirsizlik:</strong> Kavram o kadar geniş ve
+esnektir ki hükümetler, şirketler ve çevre örgütleri birbiriyle çelişen
+politikaları aynı kavramla meşrulaştırabilir; bu yönüyle zaman zaman
+“yeşil badana” (greenwashing) işlevi görebilir.</p></li>
+<li><p><strong>Büyüme paradigmasının sürdürülmesi:</strong> Yaklaşım
+büyümeyi sorgulamak yerine büyüme ile çevre koruma arasında uzlaşma
+kurulabileceğini varsayar. Eleştirmenler, büyüme sürerken kaynak
+kullanımının ve emisyonların gereken hızda mutlak olarak
+azaltılabildiğinin kanıtlanmadığını savunur. Verimlilik artışıyla
+sağlanan tasarruf, tüketimdeki artışla ortadan kalkabilir: buna
+<strong>Jevons paradoksu</strong> ya da <strong>geri tepme (rebound)
+etkisi</strong> denir. Küçülme yaklaşımı bu eleştiriden hareket
+eder.</p></li>
+<li><p><strong>Zayıf ve güçlü sürdürülebilirlik:</strong> Üç boyutun
+eşit ağırlıklı kesişen daireler olarak çizilmesi, ekonomik kazançların
+ekolojik kayıpları telafi edebileceği izlenimini yaratır. Zayıf
+sürdürülebilirlik doğal sermaye ile insan yapımı sermayenin birbirinin
+yerine geçebileceğini kabul eder; güçlü sürdürülebilirlik ise kritik
+doğal varlıkların ikame edilemeyeceğini savunur. Bu ikinci görüşe göre
+ekonomi toplumun, toplum da biyosferin içinde yer alan alt sistemlerdir
+(aşağıdaki şekil).</p></li>
+<li><p><strong>Güç ilişkileri ve Küresel Güney:</strong> Uygulamada
+sosyal adalet boyutu çoğu zaman geri planda kalır; kirlilik ve kaynak
+çıkarımı gibi çevresel maliyetler yoksul topluluklara ve Küresel Güney’e
+aktarılabilir. Kalkınma-sonrası (post-development) yazarlar ise kalkınma
+kavramının kendisinin Batı merkezli bir ilerleme anlayışı taşıdığını
+ileri sürer.</p></li>
+</ul>
+<figure>
+<img loading="lazy" src="fig/bk05_v4.png"
+alt="Şekil 1.5 · Sürdürülebilir kalkınmanın iki okuması" />
+<figcaption aria-hidden="true">Şekil 1.5 · Sürdürülebilir kalkınmanın
+iki okuması</figcaption>
+</figure>
+<blockquote>
+<p><strong>Tartışma:</strong> Ekonomik, sosyal ve çevresel hedefler
+çeliştiğinde hangisine öncelik verilmelidir ve bu kararı kim
+vermelidir?</p>
+</blockquote>
+<h3 id="ders-1--türkiyenin-kalkınma-serüveni">1.5 Türkiye’nin kalkınma
+serüveni</h3>
+<p>Türkiye, planlamacı devletten piyasa ekonomisine, oradan da inşaat ve
+mega projelere dayalı hızlı büyüme dönemine geçmiştir. Planlama
+geleneğinin kökleri 1930’ların devletçi sanayi planlarına kadar uzanır;
+bu derste odak 1960 sonrasıdır.</p>
+<ul>
+<li><p><strong>1960–1980, planlı dönem:</strong> Devlet Planlama
+Teşkilatı (DPT) 1960’ta kuruldu; ilk Beş Yıllık Kalkınma Planı 1963’te
+yürürlüğe girdi. Amaç yalnızca büyümek değil, sanayileşme ve sosyal
+refahla birlikte kalkınmaktı. Hedeflerin bir bölümü uygulamada
+gerçekleşmemiştir.</p></li>
+<li><p><strong>1980–2000, liberalleşme:</strong> 24 Ocak 1980
+kararlarıyla ekonomi dışa açıldı, ihracat ve özelleştirme öne çıktı;
+büyüme öncelikli hedef haline gelirken gelir eşitsizlikleri
+arttı.</p></li>
+<li><p><strong>2000’ler sonrası, hızlı büyüme ve mega projeler:</strong>
+İnşaat, gayrimenkul ve büyük altyapı projeleri (İstanbul Havalimanı,
+Boğaz köprüleri, Kanal İstanbul projesi) büyüme stratejisinin merkezine
+yerleşti. GSYH artarken orman ve doğal alan kayıpları, kentsel yayılma
+ve gelir dağılımı sorunları gündeme geldi.</p></li>
+</ul>
+<figure>
+<img loading="lazy" src="fig/bk06_v4.png"
+alt="Şekil 1.6 · Türkiye’de kalkınma-büyüme deneyiminin üç dönemi" />
+<figcaption aria-hidden="true">Şekil 1.6 · Türkiye’de kalkınma-büyüme
+deneyiminin üç dönemi</figcaption>
+</figure>
+<blockquote>
+<p><strong>Kritik soru:</strong> Büyüdük ama kalkındık mı?</p>
+</blockquote>
+<p><strong>İstanbul: büyüme-kalkınma paradoksu.</strong> Oxford
+Economics’in dünyanın en büyük 1.000 kentini ekonomi, insan sermayesi,
+yaşam kalitesi, çevre ve yönetişim başlıklarında değerlendiren Küresel
+Kentler Endeksi, bu paradoksu sayılarla gösterir. İstanbul ekonomi ve
+özellikle insan sermayesinde üst sıralardayken yaşam kalitesinde 180. ve
+çevrede 480. sıradadır (2026). Yönetişim boyutu ülke düzeyinde
+ölçüldüğünden Türkiye’deki tüm kentler aynı puanı alır ve bu boyutta
+İstanbul’un sırası 596’dır (2026).</p>
+<figure>
+<img loading="lazy" src="fig/bk07_v4.png"
+alt="Şekil 1.7 · İstanbul, Küresel Kentler Endeksi. Kaynak: Oxford Economics (aktaran Ekonomi Gazetesi, 24.10.2026; DHA, 21.05.2025)" />
+<figcaption aria-hidden="true">Şekil 1.7 · İstanbul, Küresel Kentler
+Endeksi. Kaynak: Oxford Economics (aktaran Ekonomi Gazetesi, 24.10.2026;
+DHA, 21.05.2025)</figcaption>
+</figure>
+<p>Ekonomi ve insan sermayesi boyutlarındaki güçlü konum ile yaşam
+kalitesi ve çevre boyutlarındaki zayıflık arasındaki makas, büyümenin
+kalkınmaya kendiliğinden dönüşmediğinin kentsel ölçekteki
+görünümüdür.</p>
+<p>Bu tür bileşik endekslerin ağırlıklandırma ve veri seçimlerinin de
+tartışmaya açık olduğunu unutmayın: bir sıralama, ölçtüğü şeyi
+tanımlayanların tercihlerini de yansıtır.</p>
+<blockquote>
+<p><strong>Tartışma:</strong> İstanbul’un son 40 yıldaki büyümesi bir
+kalkınma mıdır, yoksa yalnızca büyüme mi? Cevabınızı hangi göstergelere
+dayandırırsınız?</p>
+</blockquote>
+<h3 id="ders-1--kalkınmanın-mekânsal-boyutu-bölgesel-kalkınma">1.6 Kalkınmanın
+mekânsal boyutu: bölgesel kalkınma</h3>
+<p>Büyüme mekânda eşit dağılmaz; bu nedenle kalkınmanın “kim için?”
+sorusunun yanında bir de “nerede?” sorusu vardır. 2024’te Türkiye’de
+kişi başına GSYH en yüksek ilde (İstanbul, 802.669 TL) en düşük
+ildekinin (Şanlıurfa, 188.144 TL) yaklaşık 4,3 katıdır; İstanbul tek
+başına toplam GSYH’nin %29,2’sini üretir (TÜİK, İl Bazında GSYH,
+2024).</p>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 40%" />
+<col style="width: 37%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Yaklaşım</th>
+<th>Temel sav</th>
+<th>Planlamaya çıkarımı</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Büyüme kutupları (Perroux, 1955)</td>
+<td>Büyüme her yerde aynı anda değil, öncü sanayilerin toplandığı
+kutuplarda başlar</td>
+<td>Seçilmiş merkezlere yatırım yoğunlaştırılır; etkinin çevreye
+yayılması beklenir</td>
+</tr>
+<tr class="even">
+<td>Kümülatif nedensellik (Myrdal, 1957)</td>
+<td>Gelişmiş bölgeler avantajlarını katlar; geri kalmış bölgelerden emek
+ve sermaye çeker</td>
+<td>Piyasa eşitsizliği kendiliğinden gidermez; kamu müdahalesi
+gerekir</td>
+</tr>
+<tr class="odd">
+<td>Dengesiz büyüme (Hirschman, 1958)</td>
+<td>Kutuplaşma ile yayılma (sızma) etkileri birlikte işler</td>
+<td>Yayılma etkilerini güçlendiren politikalar öne çıkar</td>
+</tr>
+<tr class="even">
+<td>Ters-U hipotezi (Williamson, 1965)</td>
+<td>Bölgesel eşitsizlik kalkınmanın ilk aşamalarında artar, sonra
+azalır</td>
+<td>Eşitsizlik geçici bir evre olarak görülür (tartışmalı)</td>
+</tr>
+<tr class="odd">
+<td>Yeni bölgecilik ve içsel kalkınma (1990’lar)</td>
+<td>Yerel kurumlar, ağlar, öğrenme ve işbirliği bölgesel gelişmenin
+kaynağıdır</td>
+<td>Yerel aktörler ve bölgesel rekabet edebilirlik öne çıkar</td>
+</tr>
+</tbody>
+</table>
+<p>Williamson’ın bölgesel ters-U hipotezi, Simon Kuznets’in (1955) gelir
+dağılımı için önerdiği daha genel bir gözlemin mekâna uyarlanmış
+biçimidir. Kuznets’e göre sanayileşmenin ilk aşamalarında, emek düşük
+verimli tarımdan yüksek verimli sanayiye kayarken gelir eşitsizliği
+artar; sonraki aşamalarda ise eğitim, kentleşme ve sosyal politikalarla
+azalır. Bu “önce büyü, sonra paylaş” iyimserliği uzun süre büyüme
+öncelikli politikaların gerekçesi olmuştur. Ancak 1980 sonrasında pek
+çok yüksek gelirli ülkede eşitsizliğin yeniden artması, eğrinin
+kendiliğinden işleyen bir yasa olmadığını, dağılımın politik tercihlere
+bağlı olduğunu göstermiştir. Türkçe bir özet için Elmas Arslan’ın (2013)
+makalesine bakabilirsiniz.</p>
+<p><strong>Türkiye’de bölgesel kalkınma.</strong> Planlı dönemde
+bölgeler arası dengesizliklerin giderilmesi beş yıllık planların temel
+hedeflerinden biriydi. DPT, 1960’larda Doğu Marmara, Antalya, Zonguldak
+ve Çukurova gibi bölgelerde bölge planlama çalışmaları yürüttü; geri
+kalmış iller için “Kalkınmada Öncelikli Yöreler” teşvik sistemi
+uygulandı. Güneydoğu Anadolu Projesi (GAP), sulama ve enerjiye dayalı
+bir bölgesel kalkınma programı olarak 1980’lerin sonunda bölge kalkınma
+idaresiyle kurumsallaştı. 2006’da 5449 sayılı Kanun ile kurulan kalkınma
+ajansları, İBBS Düzey 2 bölgelerinde bölge planları hazırlamak ve yerel
+kalkınmayı desteklemekle görevlendirildi. Eleştirel literatür, 1980
+sonrasında bölgesel politikanın “dengesizliklerin giderilmesi”
+hedefinden “bölgesel rekabet edebilirlik” söylemine kaydığını ve
+yatırımların metropollerde yoğunlaşmayı sürdürdüğünü vurgular.</p>
+<p>Bölgesel boyut, ileride tartışacağımız küçülme yaklaşımıyla da
+bağlantılıdır: küçülme savunucularının “metropol büyümesinin
+sınırlanması ve orta ölçekli kentlerin güçlendirilmesi” önerisi (bkz.
+3.6), esasen bir bölgesel planlama önerisidir.</p>
+<blockquote>
+<p><strong>Tartışma:</strong> İstanbul’un büyümesi Türkiye’nin
+kalkınmasına mı katkı yapıyor, yoksa diğer bölgelerin aleyhine bir
+yığılma mı yaratıyor?</p>
+</blockquote>
+<h2 id="ders-1--ikinci-bölüm-kentlere-ve-mekânsal-planlamaya-yansımalar">İkinci
+bölüm: Kentlere ve mekânsal planlamaya yansımalar</h2>
+<p>Kentsel planlama, kalkınma paradigmasındaki değişimlere paralel
+olarak kökten dönüşmüştür: kalkınmacı refah devletinin bütüncül
+planlaması, 1980 sonrasında yerini büyümeye araç olan, proje odaklı bir
+planlama anlayışına bırakmıştır.</p>
+<blockquote>
+<p><strong>Açılış sorusu:</strong> Yaşadığınız mahalle son on yılda
+nasıl değişti? Bu değişime kim karar verdi, kim kazandı, kim
+kaybetti?</p>
+</blockquote>
+<h3 id="ders-1--refah-devleti-kalkınma-ve-bütüncül-planlama-19601980">2.1 Refah
+devleti, kalkınma ve bütüncül planlama (1960–1980)</h3>
+<p>Ulusal kalkınma ve refah devleti idealinin egemen olduğu 1960–1980
+döneminde kapsamlı mekânsal planlama kurumsallaştı. İller Bankası,
+Devlet Planlama Teşkilatı, İmar ve İskân Bakanlığı (1958) ve diğer
+merkezi kurumlar aracılığıyla planlama tüm türleri ve ölçekleriyle
+uygulamaya geçirildi. Devlet üç alanı birlikte planlamayı hedefliyordu:
+<strong>ekonomik kalkınma</strong> (beş yıllık planlar, sektörel
+politikalar), <strong>sosyal refah</strong> (eğitim, sağlık, sosyal
+konut) ve <strong>yaşanabilir kentler</strong> (nazım ve uygulama imar
+planları, kamusal alanlar).</p>
+<p><strong>Bütüncül (kapsamlı) planlamanın temel
+özellikleri</strong></p>
+<ol type="1">
+<li><p><strong>Bilimsel dayanak ve rasyonalite:</strong> Kapsamlı
+planlama teknik ve nesnel bilgiye dayalı bir profesyonel pratik olarak
+kuruldu. Plancı uzman rolünde süreci yönetir; demografi, ekonomi,
+coğrafya, mühendislik, sosyoloji ve kamu yönetimi gibi disiplinlerin
+katkısıyla “bilim ve analize dayalı karar verme” üzerine kurulu
+<strong>rasyonel planlama modeli</strong> yerleşti (Faludi,
+2000).</p></li>
+<li><p><strong>Bütüncül yaklaşım:</strong> Mekânsal birimler, bir sistem
+içindeki tüm boyutlarıyla birlikte ele alınır; parçalara ilişkin
+kararların bütüne ilişkin hedefleri desteklemesi esastır.</p></li>
+<li><p><strong>Uzun erimli planlama:</strong> Hedefler yirmi, otuz,
+hatta elli yıllık zaman dilimleri üzerinden düşünülür. Bu, istikrarlı
+bir gelişme vizyonunu ve kalkınmayı esas alan güçlü bir kamu otoritesini
+gerektirir.</p></li>
+<li><p><strong>Planlama hiyerarşisi ve eşgüdüm:</strong> Ulusal,
+bölgesel ve kentsel ölçekteki planların birbiriyle uyumu esastır; üst
+ölçekli plan alt ölçekli planı yönlendirir.</p></li>
+<li><p><strong>Kamu yararı odağı:</strong> Planlama, toplumun genel
+refahını gözeten kamusal bir hizmettir. Ortak iyi ve toplumsal adalet
+önceliklidir; sosyal donatılar ve kamusal mekânlar korunur (Altshuler,
+1965).</p></li>
+</ol>
+<figure>
+<img loading="lazy" src="fig/bk08_v4.png"
+alt="Şekil 1.8 · Mekânsal planlarda kademelenme (güncel yasal çerçeve)" />
+<figcaption aria-hidden="true">Şekil 1.8 · Mekânsal planlarda
+kademelenme (güncel yasal çerçeve)</figcaption>
+</figure>
+<blockquote>
+<p>Not: Şekil, kademelenme ilkesini bugünkü plan türleriyle gösterir;
+1960–1980 döneminde bu kademelerin bir kısmı (örneğin Mekânsal Strateji
+Planı) henüz yoktu.</p>
+</blockquote>
+<p><strong>Örnekler: Ankara ve İstanbul.</strong> Türkiye’de bütüncül
+kent planlamasının kökleri Cumhuriyet’in erken dönemine uzanır: Hermann
+Jansen’in 1927–1928 davetli yarışmasıyla seçilen, 1929’da kesin imar
+planı olarak kabul edilen ve 1932’de son halini alan Ankara planı kentin
+gelişme yönünü önceden belirlemiş, yeşil alan sistemini ve ulaşım,
+konut, donatı kararlarını birlikte ele almıştır[^2]. Jansen’in
+tasarladığı Bahçelievler, 1930’larda kooperatif eliyle inşa edilen
+planlı bir konut yerleşmesidir. 1960–1980 döneminde ise bu anlayışın en
+açık ifadesi, İmar ve İskân Bakanlığına bağlı olarak İstanbul (1965),
+Ankara ve İzmir için kurulan <strong>metropoliten nazım plan
+bürolarıdır</strong>. İstanbul bürosunun hazırladığı ve 1980’de
+onaylanan Metropoliten Nazım Plan, alternatif gelişme stratejilerini
+karşılaştıran ve yeşil alanlarla ayrılmış doğrusal bir yerleşme düzeni
+öneren ilk metropoliten planlardandır; ancak plan yetkisinin büyükşehir
+belediyesine geçmesiyle uygulanamamıştır (Bilsel ve Bilsel, 2018).</p>
+<h3 id="ders-1--neoliberal-şehircilik-ve-araçsallaşan-planlama-1980-sonrası">2.2
+Neoliberal şehircilik ve araçsallaşan planlama (1980 sonrası)</h3>
+<p>1970’lerin ikinci yarısından, özellikle 1980’den itibaren yalnızca
+Türkiye’de değil dünya genelinde kalkınmacı refah devleti anlayışının
+yerini, ekonomik büyümeyi sağlamayı ve sürdürmeyi önceleyen neoliberal
+ekonomi ve devlet anlayışı aldı (Harvey, 2005; Peck ve Tickell, 2002).
+Şehircilik anlayışı da buna bağlı olarak kökten değişti: kentler
+metalaştı, gayrimenkulleştirildi ve finansallaştırıldı (Aalbers, 2013;
+Brenner ve Theodore, 2002).</p>
+<p><strong>Neoliberal şehirciliğin temel özellikleri</strong></p>
+<ol type="1">
+<li><p><strong>Kent = sermaye birikim alanı:</strong> Kentler toplumsal
+ihtiyaçlar için değil, sermaye birikimi için yeniden şekillendirilir;
+“yatırım ortamı” ve “kâr kaynağı” olarak görülür (Harvey,
+2005).</p></li>
+<li><p><strong>Kentsel toprak = meta:</strong> Toprak hiç olmadığı kadar
+metalaşır ve spekülasyon nesnesine dönüşür. Sosyal konut alanları,
+sanayi bölgeleri, açık alanlar, yeşil koridorlar ve kent içi
+havalimanları bile kâr olanağı aranan alanlar haline gelir.</p></li>
+<li><p><strong>Planlama = rant üretim aracı:</strong> Planlama ekonomik
+büyüme ve sermaye birikiminin aracına dönüşür; kamu yararı ekonomik
+büyüme üzerinden tanımlanır.</p></li>
+<li><p><strong>Projecilik ve parçacılık:</strong> Uzun vadeli, bütüncül
+planlamanın yerini “projecilik” alır. Her proje yalnızca kendi
+kârlılığını hesaplar; komşu alanlara, trafiğe, hava kalitesine ve
+toplumsal yapıya etkileri dışarıda kalır.</p></li>
+<li><p><strong>Deregulasyon ve özelleştirme:</strong> Kurallar
+gevşetilir ya da kaldırılır, kamu hizmetleri özelleştirilir; planlama
+bir “bürokratik engel” olarak sunulur, merkezi planlama kurumlarının içi
+boşaltılır.</p></li>
+<li><p><strong>Şirketleşen yönetimler:</strong> Merkezi yönetim, yerel
+yönetimleri yatırımcı çekecek projeler geliştirmeye yönlendirir; yerel
+yönetimler kent pazarlaması ve markalaşma ile “şirket gibi” davranır.
+Türkiye’de inşaat, mega projeler, gayrimenkul geliştirme ve kentsel
+dönüşüm bu büyüme stratejisinin merkezindedir.</p></li>
+<li><p><strong>Meşrulaştırıcı katılım:</strong> Resmi söylemde “halk
+katılımı” önemlidir; ancak pratikte katılım süreçleri karar vermek için
+değil, alınmış kararları meşrulaştırmak için kurgulanır.</p></li>
+</ol>
+<h4 id="ders-1--kentsel-büyüme-makinesi">Kentsel büyüme makinesi</h4>
+<p>Neoliberal şehirciliğin kentsel kuramdaki önemli köklerinden biri,
+Harvey Molotch’un (1976) “büyüme makinesi olarak kent” tezidir.
+Molotch’a göre kent siyasetinin ortak paydası, farklı çıkar gruplarını
+bir araya getiren tek bir hedeftir: büyüme, yani arazi ve konutun
+değişim değerinin artması. Arsa sahipleri, geliştiriciler, müteahhitler,
+bankalar, yerel yönetim ve yerel medya bu hedef etrafında bir koalisyon
+oluşturur. Logan ve Molotch (1987) bu koalisyonun karşısına kentte
+yaşayanların gündelik ihtiyaçlarını, yani kullanım değerini koyar: aynı
+mahalle, bir grup için bir yatırım aracı, diğeri için bir yaşam
+alanıdır.</p>
+<figure>
+<img loading="lazy" src="fig/bk13_buyume_makinesi.png"
+alt="Şekil 1.9 · Kentsel büyüme makinesi" />
+<figcaption aria-hidden="true">Şekil 1.9 · Kentsel büyüme
+makinesi</figcaption>
+</figure>
+<p>Bu çerçeve Türkiye için de açıklayıcıdır: inşaat ve gayrimenkulün
+büyüme stratejisinin merkezine yerleşmesi, imar değişiklikleriyle
+yaratılan değer artışı ve “kent pazarlaması” söylemi, büyüme
+koalisyonunun yerel karşılıklarıdır. Konunun planlama kararları ve rant
+boyutunu Ders 3’te yeniden ele alacağız.</p>
+<p>Bu dönemde öne çıkan <strong>stratejik planlama</strong> yaklaşımı,
+belirli ve ulaşılabilir hedef ve stratejilerin tanımlanmasına ve
+uygulanmasına odaklanır. Stratejik planlama kendi başına neoliberal
+değildir; ancak neoliberal bağlamda planlama kararlarının temel sorusu
+“Bu proje ekonomik büyümeyi sağlayacak mı, yatırımcıya kâr getirecek
+mi?” haline gelebilir.</p>
+<blockquote>
+<p><strong>Kritik sorular:</strong> Her şeyin deregule edildiği bir
+dönemde planlama ne kadar mümkündür? Bugün planlananın yarını meçhulken
+neden planlayalım ve neden planlara uyulmasını bekleyelim?</p>
+</blockquote>
+<p><strong>Metalaşan kent süreci.</strong> Neoliberal kentleşmede kamu
+arazileri ve yeşil alanlar aşağıdaki beş aşamada metaya
+dönüştürülebilir.</p>
+<figure>
+<img loading="lazy" src="fig/bk09_v4.png" alt="Şekil 1.10 · Metalaşan kent süreci" />
+<figcaption aria-hidden="true">Şekil 1.10 · Metalaşan kent
+süreci</figcaption>
+</figure>
+<p><strong>Kentsel dönüşümün dört katmanlı dönüşümü</strong></p>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 27%" />
+<col style="width: 30%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Katman</th>
+<th>Eski durum</th>
+<th>Süreç</th>
+<th>Yeni durum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mekânsal</td>
+<td>Gecekondu, eski konut stoğu</td>
+<td>Yıkım</td>
+<td>Rezidans, kapılı site</td>
+</tr>
+<tr class="even">
+<td>Sosyal</td>
+<td>Düşük gelirli sakinler</td>
+<td>Tahliye, yerinden edilme</td>
+<td>Yüksek gelirli sakinler (soylulaşma)</td>
+</tr>
+<tr class="odd">
+<td>Ekonomik</td>
+<td>Düşük rant</td>
+<td>Plan değişikliği, yoğunluk artışı</td>
+<td>Yüksek rant</td>
+</tr>
+<tr class="even">
+<td>Mülkiyet</td>
+<td>Kamu arazisi, hisseli mülkiyet</td>
+<td>Özelleştirme, el değiştirme</td>
+<td>Özel mülkiyet</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Türkiye’den iki tartışma alanı</strong></p>
+<ul>
+<li><p><strong>TOKİ modeli:</strong> 2000’lerde genişletilen
+yetkileriyle TOKİ hem dar ve orta gelirliye yönelik konut üretmiş hem de
+kamu arazilerini “hasılat paylaşımı” modeliyle özel sektör ortaklığında
+yüksek gelirli projelere açmıştır. Eleştirel literatür, bu modelde kamu
+arazisinden doğan rantın kamuya değil ağırlıkla sermayeye aktarıldığını
+ileri sürer; savunucular ise hasılat gelirinin sosyal konut üretimini
+finanse ettiğini belirtir. Hangi konutların kime, hangi koşullarla
+ulaştığı ampirik olarak incelenmesi gereken bir sorudur.</p></li>
+<li><p><strong>Kentsel dönüşüm:</strong> İstanbul’da gecekondu ve eski
+konut alanlarının dönüşümü sıklıkla sakinlerin yerinden edilmesiyle
+sonuçlanmıştır. Öte yandan deprem riski gerçektir ve riskli yapı
+stoğunun yenilenmesi kaçınılmazdır. Asıl soru dönüşümün yapılıp
+yapılmaması değil, <strong>kimin için ve kimin kararıyla</strong>
+yapıldığıdır: yerinde dönüşüm, sakinlerin katılımı ve rantın kamuya
+dönüşü gibi alternatifler tartışılmaktadır.</p></li>
+</ul>
+<h3 id="ders-1--iki-planlama-paradigmasının-karşılaştırılması">2.3 İki planlama
+paradigmasının karşılaştırılması</h3>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 36%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ölçüt</th>
+<th>Kapsamlı planlama (kalkınma odaklı)</th>
+<th>Stratejik/neoliberal planlama (büyüme odaklı)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hedef</td>
+<td>Kamu yararı, toplumsal adalet</td>
+<td>Ekonomik büyüme, sermaye birikimi</td>
+</tr>
+<tr class="even">
+<td>Planlamanın rolü</td>
+<td>Kamusal hizmet</td>
+<td>“Bürokratik engel” ya da yatırımın aracı</td>
+</tr>
+<tr class="odd">
+<td>Zaman ufku</td>
+<td>Uzun vadeli (20–50 yıl)</td>
+<td>Kısa vadeli (proje ve seçim dönemi)</td>
+</tr>
+<tr class="even">
+<td>Yaklaşım</td>
+<td>Bütüncül, hiyerarşik</td>
+<td>Parçalı, proje bazlı</td>
+</tr>
+<tr class="odd">
+<td>Plan hiyerarşisi</td>
+<td>Ulusal-bölgesel-kentsel ölçekler uyumlu</td>
+<td>Zayıf eşgüdüm; projeler üst ölçekten bağımsız</td>
+</tr>
+<tr class="even">
+<td>Karar süreci</td>
+<td>Teknisyenler → kamu kurumları → halk</td>
+<td>Yatırımcılar → danışmanlar → kamu kurumları → halk</td>
+</tr>
+<tr class="odd">
+<td>Katılım</td>
+<td>Teknokratik, zayıf</td>
+<td>Prosedürel, sembolik</td>
+</tr>
+<tr class="even">
+<td>Mekânsal sonuç</td>
+<td>Dengeli gelişme, kullanım değeri</td>
+<td>Ayrışma, soylulaşma, değişim değeri</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Dikkat:</strong> Tablo iki ideal tipi karşılaştırır. Kapsamlı
+planlama da teknokratik, katılıma kapalı ve yer yer otoriter olduğu için
+eleştirilmiştir; işbirlikçi ve katılımcı planlama yaklaşımları (Healey,
+1997) bu eleştiriden doğmuştur. Kamu yararı odaklı planlamanın bugün
+nasıl yeniden kurulabileceği açık bir sorudur.</p>
+</blockquote>
+<h3 id="ders-1--kentsel-büyüme-ve-sürdürülebilirlik-gerilimi">2.4 Kentsel büyüme
+ve sürdürülebilirlik gerilimi</h3>
+<p>Büyüme ekonomisi “daha fazla” yapılaşma, nüfus yığılması ve tüketim
+hedeflerken, sürdürülebilirlik ekolojik sınırları, sosyal adaleti ve
+gelecek kuşakları gözeterek “sınır” koyar.</p>
+<figure>
+<img loading="lazy" src="fig/bk10_v4.png"
+alt="Şekil 1.11 · Büyüme ve sürdürülebilirlik gerilimi" />
+<figcaption aria-hidden="true">Şekil 1.11 · Büyüme ve sürdürülebilirlik
+gerilimi</figcaption>
+</figure>
+<p>İstanbul’un nüfusu 1950 sayımında yaklaşık 1,2 milyon iken 1980’de
+4,7 milyona, 2000’de 10 milyona, 2020’de 15,5 milyona ulaşmıştır (TÜİK
+nüfus sayımları ve ADNKS). Bu büyüme; kuzey ormanları ve su havzaları
+üzerinde yapılaşma baskısı, tarım alanlarının kaybı, altyapı
+yetersizliği, hava kirliliği, ısı adası etkisi, sel riski ve biyolojik
+çeşitlilik kaybı gibi sonuçlar doğurmuştur.</p>
+<p>Bu değişim uzaktan algılama verileriyle de izlenebilir. CORINE arazi
+örtüsü verilerini kullanan bir çalışma, İstanbul metropoliten alanında
+1990–2018 arasında yapay yüzeylerin %9,69 arttığını, orman alanlarının
+%6,66 ve tarım alanlarının %3,02 azaldığını ve kentsel genişlemenin en
+çok doğu-batı doğrultusunda gerçekleştiğini bildirmektedir (Bozkurt vd.,
+2023).</p>
+<blockquote>
+<p><strong>Tartışma:</strong></p>
+<p>(1) İstanbul’un 16 milyona yaklaşması iyi mi, kötü mü?</p>
+<p>(2) Yeni bir AVM ya da rezidans projesi kalkınma mıdır?</p>
+<p>(3) Yapılaşmaya devam etmeli miyiz?</p>
+<p>Her soruyu önce büyüme, sonra sürdürülebilirlik bakış açısından
+yanıtlayın.</p>
+</blockquote>
+<p>“Büyüme mi, sürdürülebilirlik mi?” ikilemi birçok yazar tarafından
+uzlaşmaz bir çatışma olarak görülür. Ancak bu, tartışmalı bir önermedir:
+yeşil büyüme ve döngüsel ekonomi savunucuları büyümenin kaynak
+kullanımından ve emisyonlardan ayrıştırılabileceğini (decoupling)
+savunur; küçülme savunucuları ise bu ayrışmanın gereken ölçek ve hızda
+gerçekleşmediğini ileri sürer. Üçüncü bölüm bu tartışmayı ele alır:
+Kentler büyümeden de gelişebilir mi?</p>
+<h3
+id="ders-1--kentsel-büyümenin-ekonomisi-şehir-büyüklüğü-ve-büyüme-yönetimi">2.5
+Kentsel büyümenin ekonomisi: şehir büyüklüğü ve büyüme yönetimi</h3>
+<p>Kentler neden büyür, ne kadar büyümeli ve büyümeyi kim, nasıl
+yönetir? Kent ekonomisinin bu klasik sorusu, büyüme-kalkınma
+tartışmasının kent ölçeğindeki karşılığıdır.</p>
+<p><strong>Kentler neden büyür?</strong> Bir kentte nüfus ve
+faaliyetlerin bir araya gelmesi verimlilik artışı yaratır: firmalar
+ortak işgücü havuzundan, tedarikçilerden ve bilgi akışından yararlanır
+(yığılma ekonomileri; ayrıntısı Ders 2’de). Ancak büyüme yalnızca bu
+avantajların toplamı değildir; Ders 1’in ikinci bölümünde gördüğümüz
+gibi arazi değeri artışı etrafında örgütlenen siyasal bir süreçtir.</p>
+<p><strong>“Optimum” kent büyüklüğü var mı?</strong> 1960-1970’lerin
+kent ekonomisi literatürü, kişi başına faydanın (çeşitlilik, verimlilik,
+uzmanlaşmış hizmetler) ve kişi başına maliyetin (tıkanıklık, kira,
+kirlilik, altyapı) nüfusla birlikte değiştiğini; net faydanın en yüksek
+olduğu bir büyüklük bulunabileceğini savunmuştur. William Alonso (1971)
+ve Harry Richardson (1973) bu yaklaşımı eleştirerek tek bir optimumun
+bulunamayacağını, kentin işlevine, biçimine ve kentler sistemindeki
+yerine göre eğrilerin kaydığını göstermiştir. Önemli bir ek gözlem
+şudur: kente göç eden bir hane kendi kazancını hesaplar, kendisinin
+diğerlerine yüklediği tıkanıklık maliyetini hesaba katmaz. Bu dışsallık,
+piyasa kendi haline bırakıldığında kentlerin toplumsal açıdan istenen
+büyüklüğü aşma eğiliminde olmasının nedenlerinden biridir.</p>
+<figure>
+<img loading="lazy" src="fig/bk14_optimum_buyukluk.png"
+alt="Şekil 1.12 · Şehir büyüklüğünün ekonomisi (temsili eğriler)" />
+<figcaption aria-hidden="true">Şekil 1.12 · Şehir büyüklüğünün ekonomisi
+(temsili eğriler)</figcaption>
+</figure>
+<p><strong>Büyüme yönetimi.</strong> Büyümeyi yasaklamak yerine
+yönlendirmeyi amaçlayan araçlar “büyüme yönetimi” başlığı altında
+toplanır. Londra’nın 1940’lardan bu yana korunan yeşil kuşağı ve ABD’de
+Portland’ın 1979’da yürürlüğe giren kentsel büyüme sınırı en bilinen
+örneklerdir. Bu araçlar kentsel yayılmayı ve tarım-orman kaybını
+sınırlarken, sınır içinde arazi fiyatlarını artırarak konut
+erişilebilirliği sorununu da beraberinde getirebilir. Türkiye kentleri
+için bir büyüme yönetimi sistemi önerisi ve İstanbul değerlendirmesi
+için Seydanlıoğlu ve Turgut’un (2017) çalışması iyi bir
+başlangıçtır.</p>
+<blockquote>
+<p><strong>Tartışma:</strong> İstanbul’un kuzey ormanları için bir
+“kentsel büyüme sınırı” çizilseydi, bu sınır kimin lehine, kimin
+aleyhine işlerdi? Sınır içinde konut fiyatlarına ne olurdu?</p>
+</blockquote>
+<h2 id="ders-1--üçüncü-bölüm-sürdürülemezlik-küçülme-ve-kentsel-planlama">Üçüncü
+bölüm: Sürdürülemezlik, küçülme ve kentsel planlama</h2>
+<p>Bu bölüm, büyüme ekonomisinin ekolojik sınırlarını tartışır,
+alternatif bir paradigma olarak küçülmeyi (degrowth) tanıtır ve bu
+yaklaşımın kentsel planlama ile mekânsal örgütlenme üzerindeki olası
+etkilerini değerlendirir.</p>
+<blockquote>
+<p><strong>Açılış sorusu:</strong> Dünya nüfusu 10 milyara ulaştığında
+herkes ABD’deki ortalama tüketim düzeyinde yaşayabilir mi?</p>
+</blockquote>
+<h3 id="ders-1--ekolojik-sınırlar-sınırsız-büyüme-mümkün-mü">3.1 Ekolojik
+sınırlar: sınırsız büyüme mümkün mü?</h3>
+<p>Ana akım iktisat ekonominin sürekli büyüyebileceğini varsayar;
+ekolojik iktisat ise ekonominin sonlu bir gezegenin alt sistemi olduğunu
+ve bu nedenle fiziksel sınırlara tabi olduğunu vurgular.</p>
+<p><strong>Entropi yasası.</strong> Termodinamiğin ikinci yasasına göre
+kapalı bir sistemde entropi, yani düzensizlik ve kullanılamaz hale gelen
+enerji, zamanla artar. Enerji kullanıldığında yok olmaz ama geri
+döndürülemez biçimde “değer kaybeder”: yanan kömürün enerjisi ısı olarak
+dağılır ve yeniden kömür haline getirilemez.</p>
+<p><strong>Georgescu-Roegen ve biyoiktisat.</strong> Romanya doğumlu
+iktisatçı Nicholas Georgescu-Roegen (1906–1994), <em>The Entropy Law and
+the Economic Process</em> (1971) adlı eserinde bu fizik yasasını
+ekonomiye uygulayan ilk iktisatçılardan biri olmuştur. Ona göre ekonomik
+süreç düşük entropili doğal kaynakları alıp yüksek entropili atığa
+dönüştürür; bu süreç geri döndürülemez olduğundan sınırsız maddi büyüme
+mümkün değildir. Örneğin bir ormanı kesip kâğıt ürettiğimizde, kâğıdı
+geri dönüştürsek bile o eski ormanı ve ekosistemini geri
+getiremeyiz.</p>
+<p><strong>Büyümenin Sınırları (1972).</strong> Roma Kulübü için MIT’de
+Donella Meadows, Dennis Meadows, Jørgen Randers ve William Behrens
+tarafından hazırlanan <em>The Limits to Growth</em> raporu, nüfus,
+sanayi üretimi, gıda, kaynak tüketimi ve kirlilik arasındaki
+etkileşimleri bilgisayar modeliyle senaryolaştırmış; mevcut eğilimler
+sürerse büyümenin 21. yüzyılda fiziksel sınırlara dayanacağı sonucuna
+varmıştır.</p>
+<p><strong>Gezegensel sınırlar.</strong> Rockström ve arkadaşlarının
+(2009) Stockholm Resilience Centre’da geliştirdiği çerçeve, Dünya
+sisteminin insanlık için “güvenli işleyiş alanını” tanımlayan dokuz
+sınır önerir. Çerçeve 2015 ve 2023’te güncellenmiştir: 2023
+değerlendirmesinde dokuz sınırdan altısı aşılmış, <em>Planetary Health
+Check 2025</em> raporunda okyanus asitlenmesinin de eklenmesiyle bu sayı
+yediye çıkmıştır (Sakschewski vd., 2025).</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 23%" />
+<col style="width: 43%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Gezegensel sınır</th>
+<th>Durum (2025)</th>
+<th>Kentlerle bağlantısına bir örnek</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>İklim değişikliği</td>
+<td>Aşıldı</td>
+<td>Bina ve ulaşım kaynaklı emisyonlar</td>
+</tr>
+<tr class="even">
+<td>Biyosfer bütünlüğü (biyoçeşitlilik)</td>
+<td>Aşıldı</td>
+<td>Habitatların yapılaşmayla parçalanması</td>
+</tr>
+<tr class="odd">
+<td>Arazi sistemi değişikliği</td>
+<td>Aşıldı</td>
+<td>Orman ve tarım alanlarının kentsel kullanıma açılması</td>
+</tr>
+<tr class="even">
+<td>Tatlı su kullanımı</td>
+<td>Aşıldı</td>
+<td>Su havzaları üzerindeki yapılaşma baskısı</td>
+</tr>
+<tr class="odd">
+<td>Biyojeokimyasal akışlar (azot, fosfor)</td>
+<td>Aşıldı</td>
+<td>Tarımsal gübre, atık su</td>
+</tr>
+<tr class="even">
+<td>Yeni varlıklar (kimyasallar, plastikler)</td>
+<td>Aşıldı</td>
+<td>Kentsel atık ve tüketim</td>
+</tr>
+<tr class="odd">
+<td>Okyanus asitlenmesi</td>
+<td>Aşıldı (2025’te ilk kez)</td>
+<td>Fosil yakıt kaynaklı CO₂</td>
+</tr>
+<tr class="even">
+<td>Atmosferik aerosol yükü</td>
+<td>Güvenli alanda</td>
+<td>Kentsel hava kirliliği (bölgesel olarak ciddi)</td>
+</tr>
+<tr class="odd">
+<td>Stratosferik ozon incelmesi</td>
+<td>Güvenli alanda (iyileşiyor)</td>
+<td>Montreal Protokolü’nün başarısı</td>
+</tr>
+</tbody>
+</table>
+<p>Ozon tabakasındaki iyileşme, küresel düzeyde eşgüdümlü politikaların
+bir sınırı geri çekebildiğini gösteren önemli bir karşı örnektir;
+sınırların aşılması bir kader değil, politika tercihlerine bağlı bir
+sonuçtur.</p>
+<h3 id="ders-1--küçülme-degrowth-nedir">3.2 Küçülme (degrowth) nedir?</h3>
+<p><strong>Küçülme</strong>, GSYH artışını merkeze alan ekonomi
+politikalarından planlı, demokratik ve gönüllü olarak uzaklaşmak; zengin
+toplumlarda üretim ve tüketimin hakkaniyetli biçimde azaltılması yoluyla
+ekolojik sınırlar içinde refahı artırmayı amaçlayan bir yaklaşımdır.
+Temel soru şudur: <strong>Sürekli ekonomik büyüme olmadan refah mümkün
+müdür?</strong> Yaklaşımın üç amacı vardır: ekolojik sürdürülebilirlik,
+sosyal adalet ve GSYH ile değil yaşam kalitesiyle ölçülen refah.</p>
+<table>
+<colgroup>
+<col style="width: 49%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Küçülme şu değildir</th>
+<th>Küçülme şu demektir</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ekonomik kriz ya da resesyon (planlanmamış küçülme)</td>
+<td>Ekonomik büyüme olmadan toplumsal refahın artırılması</td>
+</tr>
+<tr class="even">
+<td>Yoksullaşma</td>
+<td>Daha az tüketim, daha çok yaşam kalitesi</td>
+</tr>
+<tr class="odd">
+<td>Geri gitmek, teknolojiden vazgeçmek</td>
+<td>Ekolojik sınırlar içinde yaşamak</td>
+</tr>
+<tr class="even">
+<td>Her ülke ve her sektör için aynı reçete</td>
+<td>Adil paylaşım; Küresel Güney için gelişme alanı açmak</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tarihsel kökenler.</strong> Küçülme düşüncesi 1970’lerde
+entropi ve ekolojik sınırlar tartışmalarıyla doğmuş, ekoloji hareketiyle
+olgunlaşmış ve 2000’lerden itibaren küresel bir akademik ve aktivist
+harekete dönüşmüştür.</p>
+<figure>
+<img loading="lazy" src="fig/bk11_v4.png"
+alt="Şekil 1.13 · Küçülme düşüncesinin tarihçesi" />
+<figcaption aria-hidden="true">Şekil 1.13 · Küçülme düşüncesinin
+tarihçesi</figcaption>
+</figure>
+<h3 id="ders-1--küçülmenin-temel-ilkeleri">3.3 Küçülmenin temel ilkeleri</h3>
+<p>Küçülme; rekabet yerine işbirliğini, özelleştirme yerine
+müşterekleri, kâr odaklılık yerine bakımı esas alır. Serge Latouche’un
+sık alıntılanan formülüyle: “Daha az üret, daha az tüket, daha az çalış,
+daha çok yaşa.” Aşağıdaki tablo, küçülmenin ilkelerini büyüme
+mantığındaki karşılıklarıyla birlikte sunar.</p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 33%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>İlke</th>
+<th>Büyüme mantığı</th>
+<th>Küçülme yaklaşımı</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Amaç</td>
+<td>GSYH sürekli artmalı</td>
+<td>GSYH azalsa da olur; önemli olan refah</td>
+</tr>
+<tr class="even">
+<td>Üretim ve tüketim</td>
+<td>Daha fazla üret, daha fazla tüket</td>
+<td>Daha az ama nitelikli üret ve tüket</td>
+</tr>
+<tr class="odd">
+<td>Sömürünün kaldırılması</td>
+<td>Ucuz emek ve doğa, Küresel Güney’e aktarılan maliyetler</td>
+<td>İnsanın ve doğanın sömürülmemesi, Kuzey-Güney eşitsizliğinin
+giderilmesi</td>
+</tr>
+<tr class="even">
+<td>Müşterekler (commons)</td>
+<td>Özelleştirme</td>
+<td>Ortaklaştırma: su, orman, park, kıyı, kütüphane gibi ortak kullanıma
+açık kaynaklar</td>
+</tr>
+<tr class="odd">
+<td>Metasızlaştırma</td>
+<td>Metalaşma</td>
+<td>Sağlık hizmet, eğitim hak, su yaşam kaynağıdır; meta değil</td>
+</tr>
+<tr class="even">
+<td>Bakım ekonomisi</td>
+<td>Kâr odaklılık</td>
+<td>İnsanlara (çocuk, yaşlı, hasta), topluma ve doğaya bakımı merkeze
+almak</td>
+</tr>
+<tr class="odd">
+<td>İş paylaşımı</td>
+<td>Uzun çalışma saatleri, verimlilik</td>
+<td>Haftada 20–30 saat çalışma; daha fazla boş zaman</td>
+</tr>
+<tr class="even">
+<td>Yerelleşme</td>
+<td>Küresel tedarik zincirleri</td>
+<td>Yerel gıda, yerel enerji, yerel ekonomi</td>
+</tr>
+<tr class="odd">
+<td>Yavaşlama</td>
+<td>Hız, verimlilik</td>
+<td>Yavaş yemek, yavaş kent, yavaş yaşam</td>
+</tr>
+<tr class="even">
+<td>İlişki biçimi</td>
+<td>Rekabet</td>
+<td>İşbirliği, dayanışma</td>
+</tr>
+<tr class="odd">
+<td>Ekolojik sürdürülebilirlik</td>
+<td>Çevre bir girdi ve atık alanıdır</td>
+<td>Yenilenebilir enerji, döngüsel ekonomi, doğayla uyum</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ders-1--kapitalizm-ve-küçülme-gerilimi">3.4 Kapitalizm ve küçülme
+gerilimi</h3>
+<p>Kapitalizm sermaye birikimine ve dolayısıyla sürekli büyümeye
+dayanırken, küçülme paylaşımı (birikim yerine), bakımı (kâr
+maksimizasyonu yerine) ve ekolojik sınırları (sonsuz büyüme yerine) esas
+alır. Bu gerilim konusunda iki temel görüş vardır:</p>
+<ul>
+<li><p><strong>Reformist görüş:</strong> Büyüme-sonrası (post-growth)
+bir ekonomiye karışık ekonomi içinde, kademeli politikalarla (çalışma
+süresinin kısaltılması, sosyal girişimler, kamu hizmetlerinin
+genişletilmesi) geçilebilir.</p></li>
+<li><p><strong>Radikal görüş:</strong> Küçülme, büyümeye yapısal olarak
+bağımlı olan kapitalizmin aşılmasını gerektirir (Latouche, 2011; Kallis,
+2018; Hickel, 2020).</p></li>
+</ul>
+<blockquote>
+<p><strong>Tartışma:</strong> Kapitalizm küçülmeye izin verir mi?
+Haftada 20 saat çalışsaydınız kalan zamanınızı nasıl kullanırdınız?</p>
+</blockquote>
+<h3 id="ders-1--küçülme-ve-kentsel-planlama">3.5 Küçülme ve kentsel
+planlama</h3>
+<p>Küçülme, kenti bir büyüme alanı değil yaşam alanı olarak görür:
+maksimum nüfus yerine dengeli nüfus, maksimum yapılaşma yerine yeterli
+ve nitelikli yapılaşma, maksimum tüketim yerine sürdürülebilir tüketim
+hedeflenir.</p>
+<blockquote>
+<p><strong>Kavram uyarısı:</strong> Küçülme (degrowth) ile küçülen
+kentler (shrinking cities) farklı kavramlardır. Küçülen kentler, nüfus
+ve ekonomik faaliyet kaybı yaşayan kentleri (örneğin Doğu Almanya’daki
+ya da ABD Pas Kuşağı’ndaki sanayi kentlerini) anlatır; bu çoğunlukla
+planlanmamış ve sancılı bir süreçtir. Küçülme ise planlı ve demokratik
+bir dönüşüm önerisidir (Haase vd., 2014).</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 25%" />
+<col style="width: 56%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ölçüt</th>
+<th>Büyüme odaklı planlama</th>
+<th>Küçülme odaklı planlama</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Temel soru</td>
+<td>Kent ne kadar büyümeli?</td>
+<td>Kent nasıl yaşanabilir olmalı?</td>
+</tr>
+<tr class="even">
+<td>Nüfus hedefi</td>
+<td>Nüfus artışı</td>
+<td>Nüfus dengesi; orta ölçekli kentlerin güçlendirilmesi</td>
+</tr>
+<tr class="odd">
+<td>Kentsel form</td>
+<td>Yatay ve dikey yayılma</td>
+<td>Kompakt, karma kullanımlı kent</td>
+</tr>
+<tr class="even">
+<td>Ulaşım</td>
+<td>Özel araç odaklı</td>
+<td>Toplu taşıma, yaya, bisiklet</td>
+</tr>
+<tr class="odd">
+<td>Kamusal mekân</td>
+<td>AVM, rezidans, plaza</td>
+<td>Mahalle pazarı, park, kütüphane</td>
+</tr>
+<tr class="even">
+<td>Tempo</td>
+<td>Hız, büyüme</td>
+<td>Yavaşlık, nitelik</td>
+</tr>
+<tr class="odd">
+<td>Kentin niteliği</td>
+<td>Meta olarak kent</td>
+<td>Yaşam alanı olarak kent</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ders-1--kompakt-kent">Kompakt kent</h4>
+<p>Küçülme yaklaşımı, düşük yoğunluklu ve araç bağımlı yayılmacı kente
+(urban sprawl) karşı kompakt kent modelini destekler. Kompakt kentin
+özellikleri: <strong>karma kullanım</strong> (konut, ticaret, hizmet ve
+rekreasyonun iç içe olması), <strong>yeterli yoğunluk</strong> (daha az
+arazi kullanımıyla daha fazla insan ve işlev), <strong>sürdürülebilir
+ulaşım</strong> (yürünebilir, bisiklet dostu, toplu taşıma öncelikli
+ağ), <strong>yeşil alanlara erişim</strong>, <strong>sosyal
+çeşitlilik</strong> (farklı gelir gruplarına uygun konut) ve
+<strong>yerel kimlik</strong> (tarihi dokunun ve kent karakterinin
+korunması). Paris ve Barselona, yüksek yoğunluklu ama yaşanabilir
+kentlere sık verilen örneklerdir.</p>
+<figure>
+<img loading="lazy" src="fig/bk12_v4.png"
+alt="Şekil 1.14 · Yayılan kent ve kompakt kent" />
+<figcaption aria-hidden="true">Şekil 1.14 · Yayılan kent ve kompakt
+kent</figcaption>
+</figure>
+<blockquote>
+<p><strong>Eleştirel not:</strong> Kompaktlık tek başına küçülme
+anlamına gelmez. “Kompakt kent” söylemi, yüksek katlı yapılaşma ve
+yoğunluk artışıyla rant üretiminin gerekçesi olarak da kullanılabilir;
+zaten yoğun olan İstanbul gibi kentlerde sorun çoğu zaman düşük yoğunluk
+değil, yeşil alan ve donatı eksikliğidir. Ayrıca nitelikli kompakt
+alanlar soylulaşmaya açıktır. Küçülme perspektifinde ölçüt yoğunluk
+değil, <strong>yeterlilik</strong> (sufficiency) ve
+<strong>erişilebilirliktir</strong>.</p>
+</blockquote>
+<h4 id="ders-1--yerel-ekonomiler">Yerel ekonomiler</h4>
+<p>Küçülme perspektifinde yerel üretim ve tüketim ön plandadır: uzun
+tedarik zincirleri yerine kısa, bölgesel ağlar; <strong>kentsel
+tarım</strong> (çatı bahçeleri, kent bostanları); komşuluk ilişkilerini
+ve gıda güvenliğini güçlendiren kooperatifler ve üretici pazarları; bazı
+kentlerde <strong>yerel para birimleri</strong> ve takas sistemleri.
+Burada da dikkatli olmak gerekir: bir ürünün karbon ayak izi yalnızca
+taşıma mesafesine değil, üretim yöntemine de bağlıdır (örneğin ısıtılan
+bir seradaki yerel üretim, uzaktan gelen açık tarla ürününden daha fazla
+enerji harcayabilir).</p>
+<h4 id="ders-1--yavaş-kentler-cittaslow">Yavaş kentler (Cittaslow)</h4>
+<p>1999’da İtalya’da başlayan Cittaslow hareketi, hızlı ve kitlesel
+kentleşmeye karşı yavaş, yerel, sürdürülebilir ve yaşanabilir kentleri
+savunur. Üye kentlerin nüfusu genellikle 50.000’in altındadır. Üyelik;
+enerji ve çevre politikaları, altyapı, kentsel yaşam kalitesi, yerel
+ürün ve zanaat, misafirperverlik ve sosyal uyum gibi başlıklar altındaki
+ölçütlerle değerlendirilir. Uygulamada yavaş kentler yerel pazarları
+destekler, geleneksel mimariyi korur, kent merkezlerinde trafiği
+yavaşlatır, <em>fast food</em> zincirleri yerine yerel mutfağı öne
+çıkarır ve kitlesel turizm yerine “yavaş turizmi” teşvik eder.</p>
+<p>Türkiye’de hareket 2009’da Seferihisar’ın üyeliğiyle başlamıştır.
+Cittaslow Türkiye ağının sitesinde Ekim 2026 itibarıyla 29 üye kent
+listelenmektedir; Akyaka, Gökçeada, Safranbolu, Halfeti, Mudurnu,
+Yenipazar ve Foça bunlar arasındadır.</p>
+<blockquote>
+<p><strong>Eleştirel not:</strong> Yavaş kent markası, turizm talebini
+artırarak konut fiyatlarını yükseltebilir ve yerel halkın yerinden
+edilmesine yol açabilir. “Yavaşlık” bir pazarlama aracına dönüştüğünde,
+küçülmenin amaçladığının tersine bir sonuç doğabilir.</p>
+</blockquote>
+<h4 id="ders-1--eko-topluluklar-eco-villages">Eko-topluluklar
+(<em>eco-villages</em>)</h4>
+<p>Eko-topluluklar, ekolojik sürdürülebilirlik, sosyal dayanışma ve
+ekonomik öz yeterlilik ilkelerine dayanan küçük ölçekli yaşam
+topluluklarıdır.</p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 90%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Boyut</th>
+<th>Uygulamalar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ekolojik</td>
+<td>Permakültür ve organik tarım, güneş ve rüzgar enerjisi, sıfır atık,
+doğal yapı malzemeleri</td>
+</tr>
+<tr class="even">
+<td>Sosyal</td>
+<td>İşbirliği, ortak karar alma, ortak mutfak ve eğitim, güçlü topluluk
+bağları</td>
+</tr>
+<tr class="odd">
+<td>Ekonomik</td>
+<td>Yerel üretim, takas, paranın sınırlı kullanımı, öz yeterlilik</td>
+</tr>
+</tbody>
+</table>
+<p>Küresel Ekoköy Ağı (Global Ecovillage Network, GEN) dünya genelindeki
+bu toplulukları birbirine bağlar. Türkiye’den GEN kayıtlarında yer alan
+bir örnek Ankara yakınlarındaki Güneşköy’dür; Buğday Derneği’nin TaTuTa
+(Tarımda Turizm, Takas) ağı da ekolojik çiftlikleri gönüllülerle
+buluşturan bir girişimdir. Eko-topluluklar küçülme düşüncesinin yaşayan
+örnekleri olarak görülür: büyüme yerine denge, rekabet yerine
+dayanışma.</p>
+<h4 id="ders-1--küçülme-literatüründe-kent-ve-planlama">Küçülme literatüründe
+kent ve planlama</h4>
+<p>Türkçe literatürde küçülme tartışmasını özetleyen çalışmalar da
+artmaktadır (Koyuncu ve Özar, 2020; Tekçe, 2024; Gürbüz Atlar, 2024).
+Küçülme literatürü uzun süre küçük ölçekli topluluklara odaklanmış,
+kentlere ve planlamaya geç yönelmiştir. Son on yılda üç tartışma öne
+çıkmaktadır:</p>
+<ul>
+<li><p><strong>Eko-köy mi, kompakt kent mi?</strong> Xue (2014), bir
+planıcı bakışıyla, kırsala dağılmış eko-köylerin küçülme toplumu için
+arazi ve ulaşım açısından sorunlu olabileceğini, yeterli yoğunluktaki
+kentsel bölümlerin daha uygun bir mekânsal model sunabileceğini
+tartışır.</p></li>
+<li><p><strong>Kentsel küçülmenin ilkeleri:</strong> Savini (2021),
+kentsel küçülmeyi yaşanabilirlik (habitability), sonluluk (finity) ve
+çok merkezli özerklik (polycentric autonomism) ilkeleri etrafında
+kavramsallaştırır; büyümeye bağımlı kentsel gelişme mantığını
+sorgular.</p></li>
+<li><p><strong>Konut ve yeterlilik:</strong> Nelson ve Schneider’in
+(2019) derlediği çalışmalar, ortak yaşam (cohousing), konut
+kooperatifleri, mevcut yapı stoğunun daha verimli kullanımı ve kişi
+başına konut alanının sınırlanması gibi yeterlilik temelli konut
+modellerini tartışır.</p></li>
+</ul>
+<p>Bu tartışmalar, Türkiye’de konutun yatırım ve büyüme aracı olarak
+görüldüğü bir bağlamda özellikle anlamlıdır: “Daha fazla konut” yerine
+“mevcut stoğun adil ve güvenli kullanımı” sorusu, hem deprem riski hem
+de küçülme perspektifi açısından yeniden düşünülebilir.</p>
+<h3 id="ders-1--fırsatlar-çelişkiler-ve-eleştiriler">3.6 Fırsatlar, çelişkiler
+ve eleştiriler</h3>
+<p>Küçülme yerel ve küçük ölçeği öne çıkarırken kentleşme küresel ve
+büyük ölçekli bir süreçtir; bu gerilim yaklaşımın en çok tartışılan
+yönüdür.</p>
+<ol type="1">
+<li><p><strong>Ölçek sorunu:</strong> Küçülme köy ve kasaba ölçeğinde
+uygulanabilir görünse de İstanbul gibi 16 milyona yaklaşan bir
+metropolde nasıl karşılık bulur?</p></li>
+<li><p><strong>Kentleşme eğilimi:</strong> Dünya nüfusunun yarısından
+fazlası kentsel alanlarda yaşıyor. Küçülme bu eğilimi nasıl ele
+alabilir?</p></li>
+<li><p><strong>İstihdam ve refah devleti:</strong> Emeklilik, sağlık ve
+sosyal güvenlik sistemleri büyüyen vergi gelirlerine dayanır. Büyüme
+olmadan işsizlik ve kamu finansmanı nasıl yönetilir?</p></li>
+<li><p><strong>Küresel Güney:</strong> Yoksul ülkelerde temel
+ihtiyaçların karşılanması için büyüme gerekli olabilir. Küçülme
+savunucuları bu nedenle küçülmeyi öncelikle zengin ülkeler için
+önerir.</p></li>
+<li><p><strong>Siyasal uygulanabilirlik:</strong> “Küçülme” sözcüğü
+kamuoyunda olumsuz çağrışımlara sahiptir; seçmen desteği nasıl
+kazanılır?</p></li>
+</ol>
+<p>Küçülme savunucularının bu sorulara yanıtları şunlardır:
+metropollerin büyümesinin sınırlanması ve nüfusun orta ve küçük kentlere
+dengeli dağılımı; iş paylaşımı ve çalışma süresinin kısaltılmasıyla
+istihdamın korunması; bakım ekonomisi ve evrensel temel hizmetlerle yeni
+istihdam alanları yaratılması. Bu yanıtların ne ölçüde gerçekçi olduğu,
+küçülme literatüründe de henüz tartışmalıdır. Büyümeye karşı “agnostik”
+bir tutum öneren yaklaşımlar da vardır: van den Bergh’in (2011)
+<strong>a-büyüme (a-growth)</strong> ve Raworth’un (2017) <strong>simit
+ekonomisi</strong> (doughnut economics) yaklaşımları, büyümeyi ne hedef
+ne de düşman olarak görür; sosyal taban ile ekolojik tavan arasındaki
+güvenli alanda kalmayı ölçüt alır.</p>
+<figure>
+<img loading="lazy" src="fig/bk15_simit.png"
+alt="Şekil 1.15 · Simit ekonomisi: sosyal taban ve ekolojik tavan" />
+<figcaption aria-hidden="true">Şekil 1.15 · Simit ekonomisi: sosyal
+taban ve ekolojik tavan</figcaption>
+</figure>
+<h3 id="ders-1--sürdürülebilir-planlama-ile-küçülme-arasındaki-ilişki">3.7
+Sürdürülebilir planlama ile küçülme arasındaki ilişki</h3>
+<p>Her iki yaklaşım da iklim krizi ve ekolojik yıkıma çözüm arar;
+ayrıldıkları nokta büyümenin kendisine bakışlarıdır.</p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 38%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Sürdürülebilir planlama / yeşil büyüme</th>
+<th>Küçülme</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ortak hedef</td>
+<td>Ekolojik sürdürülebilirlik, iklim krizine karşı mücadele</td>
+<td>Ekolojik sürdürülebilirlik, iklim krizine karşı mücadele</td>
+</tr>
+<tr class="even">
+<td>Büyümeye bakış</td>
+<td>Büyüme gerekli, ama “yeşil” olmalı</td>
+<td>Büyüme hedef değil; refah ve denge önemli</td>
+</tr>
+<tr class="odd">
+<td>Temel varsayım</td>
+<td>Büyüme kaynak kullanımından ve emisyonlardan ayrıştırılabilir</td>
+<td>Ayrışma (decoupling) gereken hızda ve ölçekte mümkün değil</td>
+</tr>
+<tr class="even">
+<td>Araçlar</td>
+<td>Yenilenebilir enerji, elektrikli araçlar, enerji verimli
+binalar</td>
+<td>Daha az üretim ve tüketim, daha az çalışma, yerel ekonomi</td>
+</tr>
+<tr class="odd">
+<td>Politika örneği</td>
+<td>Avrupa Yeşil Mutabakatı, BM Sürdürülebilir Kalkınma Amaçları</td>
+<td>Eko-köyler, yavaş kentler, çalışma süresinin kısaltılması</td>
+</tr>
+<tr class="even">
+<td>Siyasal konum</td>
+<td>Ana akım (BM, AB, çoğu hükümet); reformist</td>
+<td>Radikal; sistem değişikliği talep eder; akademi ve aktivizmde
+güçlü</td>
+</tr>
+<tr class="odd">
+<td>Karşı tarafa eleştirisi</td>
+<td>Küçülme siyasal olarak uygulanamaz ve sosyal maliyeti yüksek</td>
+<td>Büyüme sürdükçe tüketim artar; geri tepme etkisi teknolojik
+kazanımları eritir</td>
+</tr>
+</tbody>
+</table>
+<p>Ampirik tartışmanın merkezinde ayrışma sorusu vardır. Bazı yüksek
+gelirli ülkelerde GSYH artarken ülke içi karbon emisyonlarının mutlak
+olarak azaldığı gözlenmiştir; ancak sistematik derlemeler, bu ayrışmanın
+iklim hedefleri için gereken hızın çok gerisinde kaldığını ve malzeme
+kullanımında nadiren görüldüğünü ortaya koymaktadır (Haberl vd.,
+2020).</p>
+<blockquote>
+<p><strong>Kritik soru:</strong> Yeşil büyüme ile gezegenin sınırları
+içinde kalabilir miyiz, yoksa büyümeden vazgeçmek zorunda mıyız? Küçülme
+hareketi “tüketim azalmazsa hiçbir teknoloji kurtarmaz” der; yeşil
+büyüme savunucuları ise “büyüme olmadan dönüşümün finansmanı ve
+toplumsal rızası sağlanamaz” der. Siz hangi kanıtlara dayanarak taraf
+tutardınız?</p>
+</blockquote>
+<h2 id="ders-1--özet-ve-kapanış">Özet ve kapanış</h2>
+<p>Sınırsız büyüme ekolojik olarak mümkün değildir, büyüme kendiliğinden
+kalkınma getirmez ve kentler bu iki gerçek arasındaki gerilimin en
+görünür olduğu yerlerdir.</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 27%" />
+<col style="width: 27%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Büyüme</th>
+<th>Kalkınma</th>
+<th>Küçülme</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Temel soru</td>
+<td>Pasta büyüdü mü?</td>
+<td>Pasta adil paylaşıldı mı?</td>
+<td>Pastanın büyümesi gerekli mi?</td>
+</tr>
+<tr class="even">
+<td>Ölçüt</td>
+<td>GSYH</td>
+<td>İGE, dağılım, çevre göstergeleri</td>
+<td>Yaşam kalitesi, ekolojik sınırlar</td>
+</tr>
+<tr class="odd">
+<td>Kent tahayyülü</td>
+<td>Meta ve yatırım alanı olarak kent</td>
+<td>Planlı, dengeli, yaşanabilir kent</td>
+<td>Yeterli, yavaş, müştereklere dayalı kent</td>
+</tr>
+<tr class="even">
+<td>Planlama biçimi</td>
+<td>Proje odaklı, parçacı</td>
+<td>Kapsamlı, bütüncül, hiyerarşik</td>
+<td>Katılımcı, yerel, ekolojik sınırlı</td>
+</tr>
+<tr class="odd">
+<td>Başlıca risk</td>
+<td>Ekolojik yıkım, eşitsizlik</td>
+<td>Teknokrasi, büyümeye bağımlılık</td>
+<td>Ölçek ve siyasal uygulanabilirlik</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Dersin üç ana mesajı</strong></p>
+<ol type="1">
+<li><p><strong>Büyüme ≠ kalkınma:</strong> GSYH artışı dağılımı, yaşam
+kalitesini ve çevresel maliyetleri görmez.</p></li>
+<li><p><strong>Sınırsız büyüme mümkün değil:</strong> Dokuz gezegensel
+sınırdan yedisi aşılmıştır; yeşil büyüme ile küçülme bu sorunun iki
+farklı yanıtıdır.</p></li>
+<li><p><strong>Planlama tarafsız değildir:</strong> Plan kararları rantı
+da, kamusal yararı da üretebilir. Kompakt kent, yerel ekonomi, yavaş
+kent ve eko-topluluklar büyüme dışı bir kentsel geleceği düşünmek için
+başlangıç noktalarıdır; her birinin kendi çelişkileri vardır.</p></li>
+</ol>
+<p><strong>Plancılar olarak ne yapabilirsiniz?</strong> Büyüme odaklı
+planlamanın varsayımlarını sorgulayabilir; kararların kime yaradığını ve
+kime maliyet yüklediğini görünür kılan bütüncül, ekolojik ve adil
+planlama yaklaşımları geliştirebilir; yeterlilik, müşterekler ve bakım
+gibi ilkeleri kentsel politikalara taşıyabilirsiniz.</p>
+<h2 id="ders-1--tartışma-soruları">Tartışma soruları</h2>
+<ol type="1">
+<li><p>Türkiye büyüyor mu, kalkınıyor mu? Yanıtınızı en az iki farklı
+göstergeye dayandırın.</p></li>
+<li><p>Rostow’un merdiveni bugün Türkiye için anlamlı bir çerçeve midir?
+Bağımlılık kuramı hangi noktalarda daha açıklayıcıdır?</p></li>
+<li><p>İstanbul’un kuzey ormanlarına köprü ve havalimanı yapılmasını
+büyüme, kalkınma ve küçülme bakış açılarından değerlendirin.</p></li>
+<li><p>TOKİ konutlarını hiç gördünüz mü? Sizce kimin için yapılıyor?
+Bunu nasıl araştırabilirsiniz?</p></li>
+<li><p>Kentsel tarım İstanbul’da mümkün mü? Hangi alanlarda, hangi
+ölçekte?</p></li>
+<li><p>Türkiye’de yavaş kent uygulamaları yaygınlaşabilir mi? Yavaş kent
+markasının riskleri nelerdir?</p></li>
+<li><p>Kapitalizm küçülmeye izin verir mi? Küçülme ütopik mi,
+uygulanabilir mi?</p></li>
+<li><p>Ekonomik, sosyal ve çevresel hedefler çeliştiğinde önceliği kim,
+hangi süreçle belirlemelidir?</p></li>
+</ol>
+<h2 id="ders-1--önerilen-çalışmalar">Önerilen çalışmalar</h2>
+<ul>
+<li><strong>Kısa yazı (500 sözcük):</strong> Küçülme yaklaşımının
+Türkiye kentlerine uygulanabilirliği.</li>
+</ul>
+
+</section>
+<section class="chapter" id="sec-ders-2" data-sec="ders-2" data-label="Ders 2" data-sub="Yer seçimi" hidden>
+<h1
+id="ders-2--ders-2-yer-seçimi-klasik-kuramlar-ekonomik-faaliyetler-ve-konut">DERS
+2 · YER SEÇİMİ: KLASİK KURAMLAR, EKONOMİK FAALİYETLER VE KONUT</h1>
+<p>Bu ders, ekonomik faaliyetlerin ve hanelerin kentte ve bölgede
+“nereye” yerleştiğini açıklamaya çalışan kuramları ele alır. Klasik yer
+seçimi kuramlarıyla başlıyor, bu kuramların bugün ne kadar geçerli
+olduğunu tartışıyor ve aynı mantığı sanayi, hizmet ve konut kararlarına
+uyguluyoruz. Dersin sonunda yer seçiminin yalnızca bir maliyet hesabı
+değil, aynı zamanda rant, güç ve planlama kararlarıyla biçimlenen bir
+süreç olduğunu görmüş olacağız.</p>
+<p><strong>Dersin sonunda şunları yapabilmeniz beklenir:</strong></p>
+<ol type="1">
+<li>Von Thünen, Weber, Christaller ve Lösch modellerinin temel sorusunu,
+varsayımlarını ve sonuçlarını açıklamak.</li>
+<li>Teklif rantı kavramını tarımsal araziden kent içi araziye (Alonso)
+taşıyarak konut yer seçimini yorumlamak.</li>
+<li>Sanayi, hizmet ve konut faaliyetlerinin yer seçimi ölçütlerini
+karşılaştırmak; yığılma ekonomilerinin rolünü değerlendirmek.</li>
+<li>Klasik kuramlara yöneltilen davranışsal ve yapısal eleştirileri
+tartışmak ve Türkiye örnekleri üzerinden planlamanın rolünü
+sorgulamak.</li>
+</ol>
+<blockquote>
+<p><strong>Açılış sorusu: Neden buradayız?</strong> Bu sabah kahvaltıyı
+nerede yaptınız, neden o kafede? Nerede oturuyorsunuz, neden o semtte?
+Yanıtlarınızı üç başlıkta toplayabiliriz: <em>bütçe</em> (“kira ucuz”),
+<em>erişim</em> (“okula yakın, metro var”) ve <em>çevre</em> (“sessiz,
+arkadaşlarım yakında, yeşil alan var”). Kendi konut tercihlerinizde bile
+para, mesafe, zaman ve çevre kalitesi arasında bir hesap var.
+Fabrikalar, ofisler ve mağazalar da benzer bir hesapla yer seçer. Bu
+derste bu hesabı çözmeye çalışacağız.</p>
+</blockquote>
+<h2 id="ders-2--yer-seçiminin-temel-mantığı">Yer seçiminin temel mantığı</h2>
+<p><strong>Yer seçimi</strong>, bir faaliyetin (tarım, sanayi, hizmet ya
+da konut) mekânda nerede konumlanacağına ilişkin karardır. Klasik
+kuramların ortak varsayımı, karar vericinin (çiftçi, sanayici,
+perakendeci, hane) rasyonel davrandığı ve maliyetlerini en aza,
+faydasını en yükseğe çıkaracak yeri seçtiğidir. Bu kuramlarda ortak
+değişken <strong>mesafedir</strong>: pazara, hammaddeye ya da müşteriye
+olan uzaklık bir taşıma maliyeti olarak hesaba girer.</p>
+<p>Kuramları birbirinden ayıran şey, hangi faaliyete ve hangi ölçeğe
+baktıklarıdır. Von Thünen tarımı, Weber sanayiyi, Christaller ve Lösch
+hizmetlerin ve yerleşmelerin dağılımını, Alonso ise kent içindeki arazi
+kullanımını ve konutu açıklamaya çalışır. Aşağıdaki şema, yaklaşık iki
+yüz yıllık bu düşünce çizgisini özetler: maliyet hesabıyla başlayan yer
+seçimi kuramı, zamanla rekabeti, davranışı ve toplumsal ilişkileri de
+hesaba katan bir alana dönüşmüştür.</p>
+<figure>
+<img loading="lazy" src="fig/ys06_kuramlar.png"
+alt="Şekil 2.1 · Yer seçimi düşüncesinin gelişimi" />
+<figcaption aria-hidden="true">Şekil 2.1 · Yer seçimi düşüncesinin
+gelişimi</figcaption>
+</figure>
+<h2 id="ders-2--von-thünen-tarımsal-arazi-kullanımı-ve-rant">Von Thünen:
+tarımsal arazi kullanımı ve rant</h2>
+<p>Mecklenburg’da (bugünkü Kuzey Almanya) bir çiftlik işleten Johann
+Heinrich von Thünen, 1826’da yayımladığı <em>Yalıtılmış Devlet</em>
+(<em>Der isolirte Staat</em>) adlı eserinde basit bir soru sorar: Aynı
+toprak, aynı iklim ve aynı teknikle üretim yapılıyorsa, neden kente
+yakın tarlalarda sebze, uzak tarlalarda tahıl yetiştirilir? (von Thünen,
+1826/1966).</p>
+<p><strong>Varsayımlar.</strong> Model, kasıtlı olarak sadeleştirilmiş
+bir dünya kurar: (1) tek bir merkezi pazar (kent) vardır; (2) arazi düz
+ve her yerde aynı verimliliktedir; (3) tek bir ulaşım biçimi (at
+arabası) vardır; (4) taşıma maliyeti mesafeyle doğru orantılıdır; (5)
+çiftçiler kârlarını en yükseğe çıkarmaya çalışır.</p>
+<p><strong>Lokasyon rantı.</strong> Bir arazi parçasının sağladığı rant
+şu formülle ifade edilir:</p>
+<pre class="latex"><code>LR = Y(P - C) - Y \cdot T \cdot D</code></pre>
+<p>Burada <em>LR</em> birim alan başına lokasyon rantını, <em>Y</em>
+verimi, <em>P</em> pazar fiyatını, <em>C</em> birim üretim maliyetini,
+<em>T</em> birim mesafe başına taşıma maliyetini ve <em>D</em> pazara
+uzaklığı gösterir. Formülün mesajı yalındır: pazara yaklaştıkça taşıma
+maliyeti azalır ve aynı arazi daha yüksek rant getirir. Ancak her ürünün
+rantı mesafeyle farklı hızda düşer. Taşınması zor, ağır ve çabuk bozulan
+ürünlerde (süt, sebze) rant eğrisi diktir; dayanıklı ve birim değerine
+göre ucuz taşınan ürünlerde (tahıl) daha yatıktır.</p>
+<p>Her mesafede, o noktada en yüksek rantı ödeyebilen kullanım araziyi
+“kazanır”. Rant doğrularının kesiştiği noktalar, yukarıdan bakıldığında
+kentin çevresinde eş merkezli halkalar olarak görünür:</p>
+<figure>
+<img loading="lazy" src="fig/ys01_thunen.png"
+alt="Şekil 2.2 · Von Thünen halkaları ve teklif rantı doğruları (temsili)" />
+<figcaption aria-hidden="true">Şekil 2.2 · Von Thünen halkaları ve
+teklif rantı doğruları (temsili)</figcaption>
+</figure>
+<ol type="1">
+<li><strong>Sebze, meyve ve süt</strong> (en yakın halka): çabuk
+bozulur, taşınırken zarar görür; 19. yüzyılda soğutma yoktur.</li>
+<li><strong>Orman ve odun</strong>: yakacak ve yapı malzemesi olarak
+ağır ve hacimlidir; taşıma maliyeti yüksektir.</li>
+<li><strong>Tahıl</strong>: dayanıklıdır, aylarca saklanabilir; geniş ve
+ucuz araziye ihtiyaç duyar.</li>
+<li><strong>Hayvancılık</strong> (en dış halka): hayvanlar pazara “kendi
+ayaklarıyla” gidebilir; ürünleri (peynir, yün) dayanıklıdır ve geniş
+otlak gerektirir.</li>
+</ol>
+<p>Odunun kente bu kadar yakın olması bugün şaşırtıcı görünebilir; ama
+bu durum modelin tarihselliğini gösterir: halkaların sırası değişmez bir
+doğa yasası değil, belirli bir teknoloji ve fiyat yapısının sonucudur.
+Soğutma, kamyon ve fosil yakıtlar devreye girdiğinde halkalar genişler,
+kayar ve iç içe geçer.</p>
+<blockquote>
+<p><strong>Soru:</strong> Bugün İstanbul çevresinde çilek ya da marul
+nerede yetişmeli? Neden? Bu soruyu yanıtlarken yalnızca mesafeyi değil,
+arazi fiyatlarını ve İstanbul’un kuzeyindeki yapılaşma baskısını da
+düşünün.</p>
+</blockquote>
+<p><strong>Von Thünen’in mirası.</strong> Modelin asıl katkısı tarım
+coğrafyasından çok <strong>rant kavramına</strong> yaptığı katkıdır:
+Arazinin değeri, toprağın kendisinden çok onun
+<strong>konumundan</strong>, yani erişilebilirliğinden doğar. Bu fikir,
+ileride göreceğimiz gibi, Alonso’nun kent içi arazi kullanımı modelinin
+ve kentsel rant tartışmalarının temelidir.</p>
+<h2 id="ders-2--weber-sanayinin-yer-seçimi">Weber: sanayinin yer seçimi</h2>
+<p>Alfred Weber, 1909’da yayımladığı sanayinin yer seçimi kuramında şu
+soruyu sorar: Bir fabrikayı nereye kurmalı, hammaddenin yanına mı,
+pazarın yanına mı? (Weber, 1909/1929). Weber’in yanıtı, <strong>toplam
+maliyetin en düşük olduğu yerdir</strong>. Bu maliyeti üç etken
+belirler: (1) <strong>taşıma maliyetleri</strong> (en belirleyici
+etken), (2) <strong>işgücü maliyetleri</strong> ve (3) <strong>yığılma
+ekonomileri</strong>, yani benzer firmaların bir arada bulunmasının
+sağladığı avantajlar.</p>
+<p><strong>Lokasyon üçgeni.</strong> En basit durumda iki hammadde
+kaynağı (HM1, HM2) ve bir pazar (P) vardır. Fabrikanın en uygun yeri
+(F), hammaddeleri fabrikaya ve ürünü pazara taşımanın toplam maliyetini
+en aza indiren noktadır. Bu noktanın nereye düşeceği hammaddenin türüne
+bağlıdır:</p>
+<ul>
+<li><strong>Ağırlık kaybeden (gross) hammadde:</strong> Üretim sürecinde
+ağırlığının bir kısmını kaybeden girdilerdir. Demir cevheri ve kömür
+bunun klasik örneğidir: Birkaç ton cevher ve kömürden bir ton çelik
+çıkar. Fabrika, gereksiz ağırlığı taşımamak için hammaddeye yakın
+kurulur.</li>
+<li><strong>Saf (pure) hammadde:</strong> Ağırlığının tamamı ürüne geçen
+girdilerdir (örneğin montajda kullanılan parçalar, iplik). Bu durumda
+taşıma maliyeti açısından fabrikanın yeri esnektir ve genellikle pazara
+yakınlık öne çıkar.</li>
+<li><strong>Her yerde bulunan (ubiquitous) girdi:</strong> Su gibi her
+yerde bulunabilen girdilerdir. Bunlar taşınmadığı için üretimi pazara
+çeker: içecek üreticileri suyun kaynağına değil, tüketiciye yakın
+kurulur.</li>
+</ul>
+<p>Weber bu ilişkiyi <strong>malzeme endeksiyle</strong> (yerel hammadde
+ağırlığının ürün ağırlığına oranı) özetler: Endeks 1’den büyükse fabrika
+hammaddeye, küçükse pazara yönelir.</p>
+<figure>
+<img loading="lazy" src="fig/ys02_weber.png"
+alt="Şekil 2.3 · Weber’in lokasyon üçgeni" />
+<figcaption aria-hidden="true">Şekil 2.3 · Weber’in lokasyon
+üçgeni</figcaption>
+</figure>
+<p><strong>Türkiye’den örnekler ve sınırlar.</strong> Ağır sanayinin
+hammaddeye ve limana yöneldiği örnekler Weber’i doğrular gibidir. Ereğli
+Demir ve Çelik (Erdemir) Karadeniz kıyısında, Zonguldak kömür havzasına
+yakın ve deniz yoluyla hammadde alıp ürün gönderebileceği bir limana
+kurulmuştur. Aliağa’daki rafineri ve petrokimya tesisleri de ithal
+hammaddenin gemiyle geldiği bir kıyı lokasyonudur.</p>
+<p>Karabük Demir-Çelik Fabrikaları (1937’de temeli atılmış, 1939’da
+üretime başlamıştır) ise Weber’in sınırını gösteren iyi bir örnektir.
+Fabrika Zonguldak kömürüne görece yakındır, ancak demir cevheri büyük
+ölçüde Divriği’den (Sivas) demiryoluyla taşınmıştır. Yer seçiminde
+dönemin savunma kaygıları, yani fabrikanın kıyıdan uzak ve korunaklı bir
+iç bölgede kurulması da belirleyici olmuştur. Başka bir deyişle Karabük,
+yalnızca taşıma maliyeti hesabıyla değil, devletin siyasal ve stratejik
+tercihleriyle açıklanabilir. Bu, klasik kuramlara yöneltilen
+eleştirilerin (bkz. “Klasik kuramların eleştirisi”) somut bir
+örneğidir.</p>
+<p><strong>Weber bugün.</strong> Taşıma teknolojisindeki gelişmeler
+(konteyner, kara yolu ağı, lojistik) taşıma maliyetlerinin göreli
+ağırlığını azaltmıştır. Ağır sanayiler (çimento, demir-çelik,
+petrokimya) hâlâ hammaddeye ya da limana yakın kurulurken, bilgi yoğun
+sektörlerde <strong>nitelikli işgücüne erişim</strong> ve
+<strong>yığılma ekonomileri</strong> öne çıkmıştır. Weber’in üçüncü
+etkeni, bugün yer seçiminin belki de en önemli etkeni haline
+gelmiştir.</p>
+<h2
+id="ders-2--christaller-ve-lösch-merkezi-yerler-ve-kentler-sistemi">Christaller
+ve Lösch: merkezi yerler ve kentler sistemi</h2>
+<p>Walter Christaller, 1933’te Güney Almanya’daki yerleşmeleri
+incelediği çalışmasında şu soruyu sorar: Kentler neden farklı
+büyüklüktedir ve neden belirli aralıklarla dağılmıştır? Yanıtı,
+yerleşmelerin rastgele değil, <strong>hizmet sunan merkezlerden oluşan
+hiyerarşik bir sistemin</strong> parçaları olduğudur (Christaller,
+1933/1966).</p>
+<p><strong>İki temel kavram:</strong></p>
+<ul>
+<li><strong>Eşik nüfus (threshold):</strong> Bir hizmetin ayakta
+kalabilmesi için gereken en az müşteri sayısıdır. Bir bakkal birkaç yüz
+kişiyle yaşayabilir; bir üniversite hastanesi yüz binlerce kişilik bir
+nüfusa ihtiyaç duyar.</li>
+<li><strong>Menzil (range):</strong> Müşterinin o hizmeti almak için
+gitmeyi göze aldığı en uzak mesafedir. Ekmek için birkaç yüz metre
+yürürüz; bir ameliyat için yüzlerce kilometre yol gideriz.</li>
+</ul>
+<p>Eşiği yüksek ve menzili geniş hizmetler (havalimanı, borsa, opera,
+ileri tıp merkezi) yalnızca az sayıdaki büyük merkezde; eşiği düşük
+hizmetler (bakkal, ilkokul, muhtarlık) ise çok sayıda küçük merkezde
+bulunur. Böylece yerleşmeler köyden metropole doğru kademelenen bir
+<strong>hiyerarşi</strong> oluşturur.</p>
+<p><strong>Neden altıgen?</strong> Her merkez çevresinde bir pazar
+alanına hizmet eder. Daireler boşluk bırakır ya da üst üste biner;
+kareler alanı boşluksuz kaplar ama köşeler merkeze kenarlardan çok daha
+uzaktır. Altıgen, alanı boşluksuz kaplayan ve daireye en yakın olan
+biçimdir. Christaller, merkezlerin hangi ilkeye göre örgütlendiğine
+bağlı olarak üç düzen tanımlar: <strong>K=3 pazarlama ilkesi</strong>
+(merkez sayısını en aza, erişim mesafesini en kısaya indirir),
+<strong>K=4 ulaşım ilkesi</strong> (merkezler ana yollar üzerine
+dizilir) ve <strong>K=7 yönetim ilkesi</strong> (her alt alan bütünüyle
+tek bir üst merkeze bağlanır). K=3 düzeninde her üst düzey merkezin
+pazar alanı, kendi alanı ve çevresindeki altı alt merkezin alanlarının
+üçte biri olmak üzere üç alt düzey pazar alanına eşittir.</p>
+<figure>
+<img loading="lazy" src="fig/ys03_christaller.png"
+alt="Şekil 2.4 · Christaller’in merkezi yerler düzeni (K=3)" />
+<figcaption aria-hidden="true">Şekil 2.4 · Christaller’in merkezi yerler
+düzeni (K=3)</figcaption>
+</figure>
+<p><strong>Lösch’ün katkısı.</strong> August Lösch (1940/1954),
+Christaller’in modelini talep tarafından yeniden kurar. Christaller
+hiyerarşiyi önceden kabul ederken, Lösch farklı mal ve hizmetlerin
+farklı pazar alanı ağlarının üst üste bindirilmesinden, daha esnek ve
+“dilimli” bir yerleşme deseni türetir: aynı büyüklükteki merkezler
+farklı işlevlerde uzmanlaşabilir. Bu, bugünkü kentler sistemlerinde
+gözlediğimiz uzmanlaşmayı (örneğin bir kentin sanayide, diğerinin
+turizmde öne çıkmasını) daha iyi açıklar.</p>
+<p><strong>Türkiye’de kentler hiyerarşisi.</strong> Kademeli yapı
+Türkiye’de de kolayca gözlenir. Aşağıdaki tablo bir öğretim aracı olarak
+hazırlanmıştır; sayılar ve örnekler temsilidir.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kademe</th>
+<th>Türkiye’den örnek</th>
+<th>Tipik hizmetler</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Metropol</td>
+<td>İstanbul, Ankara</td>
+<td>Uluslararası havalimanı, borsa, büyük üniversite hastaneleri,
+opera</td>
+</tr>
+<tr class="even">
+<td>Büyük kent (bölgesel merkez)</td>
+<td>İzmir, Bursa, Adana, Antalya</td>
+<td>Üniversite, uzman hekim, büyük alışveriş merkezi, stadyum</td>
+</tr>
+<tr class="odd">
+<td>İl merkezi</td>
+<td>Tekirdağ, Bolu, Kütahya</td>
+<td>Devlet hastanesi, lise, adliye, bankalar</td>
+</tr>
+<tr class="even">
+<td>İlçe / kasaba</td>
+<td>İznik, Beypazarı, Gönen</td>
+<td>Aile sağlığı merkezi, ortaokul, pazar yeri, PTT</td>
+</tr>
+<tr class="odd">
+<td>Köy</td>
+<td>Her ilde yüzlerce</td>
+<td>Bakkal, kahvehane, muhtarlık</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Günlük hayattan senaryo:</strong> Bir köyde yaşadığınızı
+düşünün. Ekmeği her gün köy bakkalından alırsınız; okul için haftada
+birkaç kez kasabaya gidersiniz; ciddi bir hastalıkta il merkezine, bir
+kalp ameliyatı için İstanbul ya da Ankara’ya gidersiniz. Her yolculuk,
+hizmetin eşiği ve menzili hakkında bir ders verir.</p>
+</blockquote>
+<p><strong>Christaller bugün.</strong> E-ticaret, uzaktan eğitim ve
+teletıp bazı hizmetlerde hiyerarşiyi düzleştirmiştir: köyde oturup büyük
+kentteki bir mağazadan alışveriş yapabiliriz. Ancak yüz yüze hizmetler
+(uzman muayenesi, mahkeme, konser, laboratuvar) hâlâ hiyerarşiktir. Kamu
+hizmetlerinin planlanmasında kullanılan nüfus eşikleri (örneğin donatı
+standartları) da Christaller mantığının planlamadaki doğrudan
+karşılığıdır.</p>
+<h2 id="ders-2--rekabet-ve-kümelenme-hotellingden-marshalla">Rekabet ve
+kümelenme: Hotelling’den Marshall’a</h2>
+<p>Klasik modeller tek bir karar vericinin maliyet hesabına odaklanır.
+Oysa yer seçimi çoğu zaman <strong>rakiplerin</strong> ve
+<strong>komşuların</strong> kararlarına bağlıdır.</p>
+<p><strong>Hotelling’in sahili.</strong> Harold Hotelling (1929) şu
+soruyu sorar: Uzun bir sahilde eşit dağılmış müşterilere dondurma satan
+iki satıcı nereye yerleşir? Toplum açısından en iyi düzen, satıcıların
+sahili dörde bölen noktalara yerleşmesidir: kimse 1/4’ten fazla yürümez.
+Ancak her satıcı rakibinin müşterisini kapmak için biraz daha ortaya
+kayar ve sonunda ikisi de sahilin ortasında, yan yana durur. Böylece
+uçtaki müşteriler yarım sahil yürümek zorunda kalır. Bu “minimum
+farklılaşma ilkesi”, rakip mağazaların neden aynı caddede yan yana
+açıldığını açıklar.</p>
+<figure>
+<img loading="lazy" src="fig/ys05_hotelling.png"
+alt="Şekil 2.5 · Hotelling’in mekânsal rekabet modeli" />
+<figcaption aria-hidden="true">Şekil 2.5 · Hotelling’in mekânsal rekabet
+modeli</figcaption>
+</figure>
+<p><strong>Yığılma ekonomileri.</strong> Alfred Marshall (1890),
+firmaların neden bir arada bulunmayı seçtiğini üç nedenle açıklar: (1)
+<strong>ortak işgücü havuzu</strong>: uzmanlaşmış işçi bulmak
+kolaylaşır, işçinin de iş güvencesi artar; (2) <strong>girdi
+paylaşımı</strong>: uzmanlaşmış tedarikçiler ve ortak altyapı gelişir;
+(3) <strong>bilgi yayılımı</strong>: yenilikler hızla yayılır,
+“sanayinin sırları havada dolaşır”. Bu üçlü bugün kent ekonomisinde
+“paylaşım, eşleşme ve öğrenme” mekanizmaları olarak yeniden formüle
+edilmiştir (Duranton ve Puga, 2004).</p>
+<p>Yığılma iki biçimde görülür. <strong>Yerelleşme ekonomileri</strong>,
+aynı sektördeki firmaların bir arada bulunmasından doğar
+(Zeytinburnu-Kazlıçeşme’nin tarihsel deri kümelenmesi, Bursa’daki
+otomotiv yan sanayii). <strong>Kentleşme ekonomileri</strong> ise farklı
+sektörlerin çeşitliliğinden doğar. Jane Jacobs (1969), yeniliğin asıl
+kaynağının bu çeşitlilik olduğunu savunur: İstanbul’un finans, lojistik,
+medya, turizm ve tasarımı bir arada barındırması bu tür bir avantajdır.
+Yığılma ekonomileri ayrı bir haftanın konusu olduğu için burada kısa
+tutuyoruz; asıl vurgulamak istediğimiz nokta şudur: firmalar, yan yana
+olmanın değerini yüksek arazi maliyetinden daha önemli bulabilir.</p>
+<p><strong>Bursa örneği.</strong> Bursa’da otomotiv sanayii (Oyak
+Renault ve Tofaş fabrikaları ile çevresindeki yan sanayi firmaları),
+tekstil gibi daha eski bir sanayi geleneğinin üzerine kurulmuştur. Tam
+zamanında (just-in-time) üretim, ana fabrikaya günde birkaç kez parça
+taşıyan tedarikçilerin yakında olmasını zorunlu kılar. Burada Weber’in
+taşıma maliyeti ile Marshall’ın yığılma avantajları birlikte
+çalışır.</p>
+<p><strong>Planlama ve “yapay yığılma”.</strong> Organize sanayi
+bölgeleri, teknoparklar ve İstanbul Finans Merkezi (Ataşehir),
+yığılmanın planlama kararıyla yaratılmaya çalışıldığı örneklerdir.
+Kazlıçeşme deri sanayiinin 1990’larda Tuzla’daki deri organize sanayi
+bölgesine taşınması ise tersi bir örnek sunar: Kirliliğe yol açan bir
+kümelenme, planlama kararıyla yerinden edilmiş; firmalar bu süreçte
+yığılmanın sağladığı avantajları kaybetme kaygısıyla direnmiştir.</p>
+<blockquote>
+<p><strong>Tartışma:</strong> Bankaları bir araya getirmek için
+planlanan bir finans merkezi, kendiliğinden oluşmuş bir finans
+bölgesinin (Levent-Maslak) avantajlarını üretebilir mi? Yapay yığılma
+başarılı olabilir mi?</p>
+</blockquote>
+<h2 id="ders-2--ekonomik-faaliyetlerin-bugünkü-yer-seçimi-ölçütleri">Ekonomik
+faaliyetlerin bugünkü yer seçimi ölçütleri</h2>
+<p>Weber’in 1909’daki dünyası ile bugünün sanayi ve hizmet coğrafyası
+arasında belirgin bir fark vardır. Aşağıdaki tablo bu dönüşümü
+özetler.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ölçüt</th>
+<th>Weber’in dünyası (ağır sanayi dönemi)</th>
+<th>Bugün</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Belirleyici etken</td>
+<td>Hammadde ve taşıma maliyeti</td>
+<td>Nitelikli işgücü, yığılma, erişilebilirlik</td>
+</tr>
+<tr class="even">
+<td>Ulaşım</td>
+<td>Demiryolu, kömürle çalışan gemi</td>
+<td>Otoyol, konteyner limanı, havalimanı, veri ağları</td>
+</tr>
+<tr class="odd">
+<td>Devletin rolü</td>
+<td>Stratejik yatırımcı (KİT’ler)</td>
+<td>Teşvik, OSB, serbest bölge, altyapı sağlayıcı</td>
+</tr>
+<tr class="even">
+<td>Tipik örnek</td>
+<td>Karabük (1930’lar)</td>
+<td>Gebze-İzmit koridoru, teknokentler</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sektörlere göre yer seçimi.</strong></p>
+<ul>
+<li><strong>Ağır sanayi</strong> (demir-çelik, çimento, petrokimya):
+hammadde ve enerji kaynağına, limana yakınlık.</li>
+<li><strong>Otomotiv ve makine</strong>: yan sanayi kümelenmesi, otoyol
+ve liman erişimi, nitelikli işgücü (Bursa, Kocaeli).</li>
+<li><strong>Bilgi yoğun sektörler</strong>: üniversiteye yakınlık,
+nitelikli işgücü havuzu ve yaşam kalitesi (İTÜ Arı Teknokent, ODTÜ
+Teknokent).</li>
+<li><strong>Gıda sanayii</strong>: iki yönlü çekim; taze ürün için
+hammaddeye, büyük pazar için tüketiciye yakınlık.</li>
+<li><strong>Hizmet ve perakende</strong>: hizmetler taşınamaz; ya
+müşteri gelir ya hizmet müşteriye gider. Bu nedenle yaya trafiği,
+görünürlük, toplu taşıma erişimi, çapa mağazalar ve çevredeki nüfusun
+gelir ve yaş profili belirleyicidir. Şişli’de Cevahir AVM (metro ve
+yoğun nüfus), Bakırköy’de Marmara Forum (otoyol ve otopark), Kadıköy’de
+Bahariye Caddesi (yaya akışı ve kültür-eğlence çeşitliliği) farklı
+perakende lokasyon mantıklarını temsil eder.</li>
+</ul>
+<p><strong>Dijital çağ yer seçimini bitirdi mi?</strong> E-ticaret ürün
+satan mağazaların bir kısmını kapatırken, dijitalleşemeyen deneyim
+hizmetleri (restoran, spor salonu, kuaför) için fiziksel konum hâlâ
+belirleyicidir. Kent içi dağıtım depoları ve “son kilometre” lojistik
+merkezleri yeni yer seçimi sorunları yaratmaktadır. Uzaktan ve hibrit
+çalışma, merkeze yakınlığın önemini kısmen azaltmış olsa da yaratıcılık,
+yenilik ve işbirliği için yüz yüze etkileşim önemini korumaktadır:
+Silikon Vadisi, Londra City ya da Levent-Maslak bunun kanıtıdır.</p>
+<h2 id="ders-2--konutun-yer-seçimi-alonso-ve-teklif-rantı">Konutun yer seçimi:
+Alonso ve teklif rantı</h2>
+<p>William Alonso (1964), von Thünen’in tarımsal arazi modelini kentin
+içine taşır. Merkezde artık bir pazar değil, işyerlerinin toplandığı
+merkezi iş alanı (MİA) vardır; halkaları oluşturan kullanımlar ise
+ticaret, sanayi ve farklı gelir gruplarının konutlarıdır. Her hane,
+merkeze yakınlığın sağladığı ulaşım tasarrufu ile daha geniş ve ucuz
+konutun sağladığı fayda arasında bir <strong>değiş tokuş</strong> yapar.
+Hanenin her mesafede ödemeye razı olduğu en yüksek kira, onun
+<strong>teklif rantı eğrisini</strong> oluşturur. Her mesafede en yüksek
+teklifi veren grup o konumu kazanır.</p>
+<p>Klasik model, ABD kentlerinde gözlenen şu deseni açıklar: Düşük
+gelirli haneler, ulaşım maliyetini (para ve zaman) karşılamakta
+zorlandıkları için merkeze yakın, küçük ve görece pahalı konutlara razı
+olur; eğrileri diktir. Yüksek gelirli haneler ise geniş konut ve bahçe
+için daha uzun yolculuğu göze alır; eğrileri yatıktır ve banliyöyü
+“kazanırlar”.</p>
+<figure>
+<img loading="lazy" src="fig/ys04_alonso.png"
+alt="Şekil 2.6 · Alonso: iki kent tipinde teklif rantı eğrileri (temsili)" />
+<figcaption aria-hidden="true">Şekil 2.6 · Alonso: iki kent tipinde
+teklif rantı eğrileri (temsili)</figcaption>
+</figure>
+<p><strong>Ama İstanbul’da zenginler neden merkezde?</strong> Paris’te,
+Roma’da ya da İstanbul’da tablo çoğu zaman tersine döner: Nişantaşı,
+Etiler ve Boğaz kıyısı, yüksek gelirli grupların merkeze yakın
+konumları; Sultangazi ya da Esenyurt ise düşük gelirli grupların
+çeperdeki konumlarıdır. Brueckner, Thisse ve Zenou (1999), bu farkı
+<strong>olanaklarla</strong> (amenity) açıklar: Tarihî doku, kültür,
+manzara ve kamusal hizmetler merkezde yoğunlaşmışsa, yüksek gelirli
+haneler bu olanaklara yüksek değer biçtiği için merkezde daha yüksek
+teklif verir. Merkezin olanakları zayıfsa (ABD’deki pek çok kent merkezi
+gibi) zenginler banliyöye çıkar. Model aynı; değişen, eğrilerin
+konumudur.</p>
+<p><strong>Teoriden gerçeğe.</strong> Konut yer seçiminde kira ve
+mesafenin yanı sıra başka etkenler de rol oynar:</p>
+<ul>
+<li><strong>Prestij ve manzara</strong>: Boğaz kıyısı gibi konumlar,
+yalnızca erişim değil, toplumsal statü de satar.</li>
+<li><strong>Güvenlik ve ayrışma</strong>: Kapalı siteler (gated
+communities), özellikle üst gelir grupları için bir yer seçimi ölçütü
+haline gelmiştir.</li>
+<li><strong>Okul</strong>: Orta sınıf aileler için iyi okula yakınlık,
+kira ve mesafeden ağır basabilir.</li>
+<li><strong>Çevresel kalite</strong>: Park, temiz hava ve sessizlik
+gelir arttıkça daha fazla önem kazanır.</li>
+<li><strong>Kamu politikası</strong>: TOKİ konutlarının çeperde
+yoğunlaşması, Başakşehir gibi alanlarda orta gelirli konut ile metro
+yatırımının birlikte planlanması, haneler “seçmeden” önce seçenekleri
+belirleyen kararlardır.</li>
+</ul>
+<p><strong>Ulaşım ve kentsel biçim.</strong> Ulaşım teknolojisi
+değiştikçe kentin biçimi de değişir: yürüyerek ulaşımın egemen olduğu
+kompakt kentten tramvay koridorlarına, otomobille gelen banliyöleşmeye
+ve bugün hibrit çalışmanın yarattığı yeni desenlere. Yeni bir metro
+hattının çevresindeki arazi değerini artırması, erişilebilirliğin
+doğrudan rante dönüştüğünü gösterir. Bu değer artışının kime kaldığı
+sorusu, Ders 3’ün konusudur.</p>
+<h2 id="ders-2--klasik-kuramların-eleştirisi">Klasik kuramların eleştirisi</h2>
+<p>Klasik yer seçimi kuramları güçlü bir mantık sunar, ancak birkaç
+ortak sınırlılık taşır:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Varsayım</th>
+<th>Gerçek dünya</th>
+<th>Eleştirinin kaynağı</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Homojen, düz arazi</td>
+<td>Dağ, nehir, deprem riski, iklim farkları</td>
+<td>Coğrafya</td>
+</tr>
+<tr class="even">
+<td>Tam bilgi ve kusursuz rasyonellik</td>
+<td>Sınırlı bilgi, alışkanlık, kişisel tercih</td>
+<td>Davranışsal yaklaşım (Pred, 1967)</td>
+</tr>
+<tr class="odd">
+<td>Tek pazar, statik denge</td>
+<td>Küresel pazarlar, sürekli değişim, tarihsel rastlantılar</td>
+<td>Yeni ekonomik coğrafya (Krugman, 1991)</td>
+</tr>
+<tr class="even">
+<td>Bireysel firma kararı</td>
+<td>Sermaye birikimi, sınıf ilişkileri, şirketlerin mekânsal iş
+bölümü</td>
+<td>Yapısal / Marksist yaklaşım (Massey, 1984; Harvey, 1982)</td>
+</tr>
+<tr class="odd">
+<td>Siyasetten bağımsız piyasa</td>
+<td>Devlet yatırımları, teşvikler, plan kararları</td>
+<td>Planlama ve kurumsal yaklaşımlar</td>
+</tr>
+</tbody>
+</table>
+<p>Davranışsal yaklaşım, karar vericilerin “en iyi” değil, “yeterince
+iyi” yeri seçtiğini vurgular. Yapısal yaklaşım ise yer seçimini bireysel
+bir tercih olarak değil, sermayenin kâr arayışının mekâna yansıması
+olarak okur: Doreen Massey (1984), şirketlerin yönetim, araştırma ve
+üretim işlevlerini farklı bölgelere dağıtarak bir “mekânsal iş bölümü”
+yarattığını; David Harvey (1982) ise sermayenin krizlerini yeni
+mekânlara yatırım yaparak ertelediğini (“mekânsal sabitleme”) savunur.
+Krugman’ın (1991) yeni ekonomik coğrafyası ise ölçek ekonomileri ve
+taşıma maliyetleri arasındaki etkileşimin, başlangıçtaki küçük farkları
+kalıcı merkez-çevre farklarına dönüştürebileceğini gösterir. Bu son
+fikir, Ders 1’de tartıştığımız Myrdal’ın kümülatif nedensellik görüşüyle
+doğrudan konuşur.</p>
+<p>Karabük örneği bu eleştirilerin hepsine bir kapı açar: Fabrikanın
+yerini maliyet hesabı kadar ulusal kalkınma stratejisi, savunma kaygısı
+ve devletin yatırımcı rolü belirlemiştir.</p>
+<h2 id="ders-2--dışsallıklar-piyasa-başarısızlığı-ve-planlama">Dışsallıklar,
+piyasa başarısızlığı ve planlama</h2>
+<p>Bir ekonomik faaliyetin, fiyata yansımayan biçimde başkalarına
+yüklediği maliyet ya da sağladığı fayda <strong>dışsallıktır</strong>
+(Ders 1, 1.2). Yer seçimi kararları dışsallıklarla doludur:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pozitif dışsallıklar</th>
+<th>Negatif dışsallıklar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Park ve yeşil alan çevredeki konutların değerini artırır</td>
+<td>Trafik tıkanıklığı zaman kaybı ve stres yaratır</td>
+</tr>
+<tr class="even">
+<td>İyi bir okul komşu konutların değerini yükseltir</td>
+<td>Hava ve gürültü kirliliği sağlık sorunlarına yol açar</td>
+</tr>
+<tr class="odd">
+<td>Metro istasyonu erişilebilirliği ve arazi değerini artırır</td>
+<td>Kirletici sanayi çevreye ve ekosisteme zarar verir</td>
+</tr>
+</tbody>
+</table>
+<p>Piyasa kendi başına bu etkileri hesaba katmaz: bir fabrikanın
+kâr-zarar hesabında kirliliğin topluma maliyeti görünmez. Bu nedenle
+fonksiyonel bölgeleme (kirletici sanayi ile konutun ayrılması), çevresel
+etki değerlendirmesi (ÇED), yeşil alan standartları ve toplu taşıma
+öncelikli ulaşım politikaları gibi kamu müdahaleleri gerekir.</p>
+<p><strong>Dersin ana mesajları</strong></p>
+<ol type="1">
+<li><strong>Mesafe hâlâ önemlidir, ama tek başına değil:</strong> Von
+Thünen’den Alonso’ya rant, erişilebilirliğin fiyatıdır; ancak yer
+seçimini taşıma maliyeti kadar yığılma, olanaklar ve kamu kararları
+belirler.</li>
+<li><strong>Her faaliyetin kendi mantığı vardır:</strong> Süt üreticisi,
+çelik fabrikası, AVM ve hane farklı hesaplar yapar; plancı bu hesapları
+tanımalıdır.</li>
+<li><strong>Yer seçimi tarafsız değildir:</strong> Bir metro hattı, bir
+OSB ya da bir TOKİ projesi, insanların ve firmaların “seçeceği” yerleri
+önceden belirler. Bu da bizi iktisat-planlama ilişkisine götürür.</li>
+</ol>
+<p><strong>Tartışma soruları</strong></p>
+<ol type="1">
+<li>Von Thünen’in halkaları bugün İstanbul çevresinde gözlenebilir mi?
+Hangi değişkenler halkaları bozuyor?</li>
+<li>Karabük’ün yer seçimini Weber’in modeliyle ve modele yöneltilen
+eleştirilerle açıklayın.</li>
+<li>Christaller’in hiyerarşisi e-ticaret ve uzaktan çalışma çağında
+nasıl değişiyor? Hangi hizmetler hâlâ hiyerarşik?</li>
+<li>İstanbul’da yüksek gelirli gruplar neden hem merkezde (Nişantaşı)
+hem de çeperde (Zekeriyaköy) yaşıyor? Alonso modeli ve olanaklar
+yaklaşımıyla tartışın.</li>
+<li>İstanbul Finans Merkezi gibi “yapay yığılma” projeleri başarılı
+olabilir mi? Hangi koşullarda?</li>
+<li>Yaşadığınız semtte son on yılda açılan ve kapanan dükkânları
+listeleyin. Bu değişimi hangi yer seçimi mantığıyla açıklarsınız?</li>
+</ol>
+
+</section>
+<section class="chapter" id="sec-ders-3" data-sec="ders-3" data-label="Ders 3" data-sub="İktisat ve kent planlama" hidden>
+<h1 id="ders-3--ders-3-iktisat-ve-kent-planlama-çizdiğin-çizginin-faturasi">DERS
+3 · İKTİSAT VE KENT PLANLAMA: ÇİZDİĞİN ÇİZGİNİN FATURASI</h1>
+<p>Bu ders, ilk iki dersin kavramlarını plancının masasına taşır. Büyüme
+ve kalkınma tartışmasında planlamanın tarafsız olmadığını, yer seçimi
+tartışmasında ise rantın erişilebilirlikten doğduğunu gördük. Şimdi
+soruyu doğrudan soruyoruz: <strong>Bir plancı olarak çizdiğiniz her
+çizginin bir maliyeti vardır; bu maliyeti kim öder, rantı kim
+kazanır?</strong></p>
+<p><strong>Dersin sonunda şunları yapabilmeniz beklenir:</strong></p>
+<ol type="1">
+<li>İktisadı kıt kaynakların toplumsal dağılımına ilişkin bir seçim
+bilimi olarak tanımlamak ve fırsat maliyeti kavramını planlama
+kararlarına uygulamak.</li>
+<li>Planlamanın iktisadi gerekçelerini (piyasa başarısızlıkları, kamu
+malları, dışsallıklar, dağılım) açıklamak.</li>
+<li>Bir plancının iktisadi soru setini ve kentsel ekonomik analizin
+öğelerini sıralamak.</li>
+<li>Kalkınmacı dönemden küreselleşme dönemine geçişin (Fordizmden esnek
+birikime) kentsel mekâna etkilerini tartışmak.</li>
+<li>Plan kararlarının yarattığı değer artışını (rant) ve bu değerin
+kamuya döndürülmesi araçlarını değerlendirmek.</li>
+</ol>
+<blockquote>
+<p><strong>Açılış sorusu: Çizginin maliyeti.</strong> Boş bir kent
+haritası düşünün. Üzerine bir metro hattı çiziyorum. Bu yalnızca bir
+mühendislik kararı mı? Bu çizgiyi çektiğim an kim zenginleşir, kim
+yoksullaşır? Arsa değerleri yükselir, kiralar değişir, mahalleler
+dönüşür.</p>
+</blockquote>
+<h2 id="ders-3--iktisat-nedir">İktisat nedir?</h2>
+<p>İktisat biliminin başlangıcı, Adam Smith’in 1776’da yayımladığı
+<em>Ulusların Zenginliği</em> (<em>The Wealth of Nations</em>) olarak
+kabul edilir. Ancak iktisat yalnızca para bilimi değildir. Samuelson,
+iktisadı birbirini tamamlayan altı farklı biçimde tanımlar (Samuelson,
+1980, s. 2):</p>
+<ol type="1">
+<li>İnsanlar arasında parayla ya da parasız gerçekleşen <strong>değiş
+tokuş</strong> işlemlerini inceleyen bilim dalıdır.</li>
+<li>İnsanların çeşitli ürünleri (buğday, et, mont, konser, yol vb.)
+üretirken <strong>sınırlı üretim kaynaklarını</strong> (arazi, işgücü,
+makine, teknik bilgi) nasıl kullandığını ve bu ürünleri <strong>toplumun
+farklı üyeleri arasında nasıl dağıttığını</strong> inceler.</li>
+<li>İnsanların yaşamlarını nasıl sürdürdüğünü, kazançlarını nasıl elde
+ettiğini inceler.</li>
+<li>Üretim ve tüketim faaliyetlerinin nasıl
+<strong>örgütlendiğini</strong> inceler.</li>
+<li><strong>Refahı</strong> inceler.</li>
+<li>Toplumun nasıl ilerleyeceğini ve insani medeniyetin nasıl
+kurulacağını inceler.</li>
+</ol>
+<p>Manisalı (1991, s. 3) da iktisadın “insanoğlunun ihtiyaçlarının daha
+fazla karşılanması için eldeki sınırlı kaynakların ve olanakların
+kullanılış biçimlerini” araştırdığını söyler. Kaynakların sınırlı,
+ihtiyaçların ise sınırsız olması, bazı iktisatçıların iktisadı kısaca
+<strong>“seçim yapma”</strong> bilimi olarak tanımlamasına yol açmıştır.
+Bu seçimde esas olan, kaynakların ve olanakların en iyi biçimde
+kullanılmasıdır.</p>
+<p>İktisatta temel unsur insan ve toplumdur. Toplumsal olayların
+karmaşıklığı iktisadi analizlere de yansır; toplumsal değişmeler iktisat
+kuramına yeni boyutlar kazandırır (Manisalı, 1991, s. 5). Sosyal bir
+bilim olması, farklı görüş ve yorumların ortaya çıkmasına neden olur.
+İktisat kendi içinde <strong>mikro</strong> (hane, firma, piyasa) ve
+<strong>makro</strong> (ulusal gelir, istihdam, enflasyon, büyüme)
+iktisat olarak ikiye ayrılır; planlama da bunların alt alanlarından biri
+olarak sayılır.</p>
+<p><strong>Fırsat maliyeti.</strong> “Bedava öğle yemeği diye bir şey
+yoktur.” Milton Friedman’ın 1975 tarihli kitabının adı da olan bu söz,
+kaynak kıtlığının özünü anlatır: Her tercihin bir <strong>fırsat
+maliyeti</strong>, yani vazgeçilen en iyi alternatifin değeri vardır.
+“Bedava” görünen her hizmet, yatırım ya da proje için birileri başka bir
+şeyden vazgeçmiştir: başka bir kullanımdan, başka bir gruptan ya da
+gelecek kuşaklardan.</p>
+<blockquote>
+<p><strong>Örnek: Central Park.</strong> Manhattan’ın ortasındaki bu
+büyük yeşil alanın “ekonomik maliyeti” nedir? Oraya gökdelenler
+yapılsaydı elde edilecek çok büyük ranttan vazgeçilmiştir. Planlama, bu
+ranttan kamusal fayda (sağlık, temiz hava, buluşma, rekreasyon) uğruna
+vazgeçme iradesidir. Aynı soruyu İstanbul’daki Yedikule Bostanları ya da
+Atatürk Havalimanı alanı için sorun.</p>
+</blockquote>
+<p><strong>Ekonomi mimariyi nasıl biçimlendirir: pencere
+vergisi.</strong> İngiltere’de 1696’da konutlardan pencere sayısına göre
+vergi alınmaya başlandı; mantık basitti, zengin evlerde daha çok pencere
+vardır. Sonuçta insanlar vergiden kaçmak için pencereleri tuğlayla ördü
+ya da evlerini az pencereyle yaptı; ışık ve hava almayan konutlar halk
+sağlığını olumsuz etkiledi. Vergi ancak 1851’de kaldırıldı. Ders
+açıktır: Ekonomik bir kural (vergi politikası) kentin fiziksel biçimini
+ve halk sağlığını doğrudan etkileyebilir. Planlama kararları da yalnızca
+çizim değil, ekonomik davranışa yön veren kurallardır. İmar planındaki
+emsal, kat yüksekliği ya da otopark zorunluluğu da bugün aynı biçimde
+binaların biçimini belirler.</p>
+<blockquote>
+<p><strong>Etkinlik: Mars kolonisi.</strong> Sınıf, Mars’ta kurulan ilk
+koloninin planlama ekibidir. Elinizde 10 birim enerji var. Yaşam destek
+ünitesi (konut) 2, bilim laboratuvarı (üretim) 3, sera (gıda ve yeşil
+alan) 2, eğlence kubbesi (sosyal donatı) 4 birim enerji istiyor. Hepsini
+yapamazsınız. Hangisinden vazgeçeceksiniz ve bunun bedelini kim
+ödeyecek? Bu basit oyun, her planın bir kaynak dağılımı kararı olduğunu
+gösterir.</p>
+</blockquote>
+<h2 id="ders-3--neden-planlarız-planlamanın-iktisadi-gerekçeleri">Neden
+planlarız? Planlamanın iktisadi gerekçeleri</h2>
+<p>İktisat ile planlama, kaynakların dağılımı sorusunda kesişir.
+Planlama, kıt kaynakların (arsa, bütçe, zaman, çevre) toplumun farklı
+üyeleri arasında nasıl dağıtılacağının <strong>mekânsal
+örgütlenmesidir</strong>. Kesişim alanında kentsel rant, değer artışı,
+altyapı yatırımı, kamulaştırma, emlak vergisi ve dışsallıklar yer
+alır.</p>
+<figure>
+<img loading="lazy" src="fig/pl01_kesisim.png"
+alt="Şekil 3.1 · İktisat ile planlamanın kesişimi" />
+<figcaption aria-hidden="true">Şekil 3.1 · İktisat ile planlamanın
+kesişimi</figcaption>
+</figure>
+<p>Piyasa birçok kaynağı etkin biçimde dağıtabilir; o halde neden
+planlarız? Klosterman (1985), planlamanın iktisadi gerekçelerini dört
+başlıkta toplar:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Gerekçe</th>
+<th>Açıklama</th>
+<th>Kentsel örnek</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Kamu malları</td>
+<td>Kimsenin kullanımdan dışlanamadığı, bu yüzden piyasanın yeterince
+üretmediği mallar</td>
+<td>Park, sokak, sel önleme altyapısı</td>
+</tr>
+<tr class="even">
+<td>Dışsallıklar</td>
+<td>Fiyata yansımayan maliyet ve faydalar</td>
+<td>Sanayi kirliliği, metro istasyonunun çevreye kattığı değer</td>
+</tr>
+<tr class="odd">
+<td>Bilgi eksikliği ve koordinasyon</td>
+<td>Tek tek kararların birbirini hesaba katmaması</td>
+<td>Her parselin ayrı yoğunluk artışı ile altyapının yetersiz
+kalması</td>
+</tr>
+<tr class="even">
+<td>Dağılım ve hakkaniyet</td>
+<td>Piyasa sonucunun toplumsal olarak kabul edilemez olması</td>
+<td>Sosyal konut, donatı standartları, erişilebilirlik</td>
+</tr>
+</tbody>
+</table>
+<p>Klosterman’ın vurguladığı nokta, bu gerekçelerin planlamayı her
+durumda haklı kılmadığıdır: Planlama da başarısız olabilir (“devlet
+başarısızlığı”). Ancak piyasa başarısızlıklarının yoğun olduğu kentsel
+arazi, planlamanın en güçlü gerekçeye sahip olduğu alandır. Bu tartışma
+2013 tarihli kavram notlarımızdaki tanımla örtüşür: Gelişme ya da
+kalkınma planlaması, “toplumsal ve ekonomik yapıya piyasanın
+kendiliğinden işleyişinin gerçekleştireceğinden farklı bir nitelik
+kazandırmak” amacıyla piyasaya rehberlik eden ya da müdahale eden bir
+anlayıştır.</p>
+<h2 id="ders-3--plancının-iktisadi-soruları">Plancının iktisadi soruları</h2>
+<p>Plancının iktisatla ilişkili olarak en sık sorduğu sorular aşağıda
+öncelik sırası gözetilmeden, ayrı ayrı düşünülmek üzere
+sıralanmıştır:</p>
+<ul>
+<li><strong>Uygulanabilirlik:</strong> Planım iktisaden uygulanabilir
+mi? (Gerçekçi miyim?)</li>
+<li><strong>Değer yaratmak:</strong> Yerel ekonomik sistemin en etkili
+ve verimli biçimde işlemesine, dolayısıyla yerel ekonomik büyüme ya da
+gelişmeye (kalkınma) nasıl katkıda bulunabilirim? Kentsel kaynakları
+nasıl artırabilirim?</li>
+<li><strong>Yatırım:</strong> Planımın değer yaratmak için
+gerektirdiklerine nasıl finansman sağlayabilirim? Yerel ekonomiyi
+geliştirmek için gereken yatırımları nasıl çekeceğim?</li>
+<li><strong>Toplumsal fayda:</strong> Kentsel kaynakların en hakça ve
+eşitlikçi dağılımını nasıl sağlayabilirim? Kentte yaşayanların
+kullanabileceği eşit fırsatları nasıl oluşturabilirim? Ekonomik yapı ile
+toplumsal yapı arasındaki gerilimi nasıl yumuşatabilirim? (Yaratılan
+değeri toplumsal faydaya nasıl dönüştürebilirim?)</li>
+<li><strong>Kentsel rant:</strong> Arsa, konut, işyeri, ofis ve sanayi
+tesisi için arz-talep dengesini nasıl ve hangi ölçüde kurmalıyım ki
+kentsel rantı belirleyerek yukarıdaki sorulara da yanıt olsun? Bunun
+için ne tür teşvik ya da kısıtlamalar uygulamalıyım? Olası bir
+spekülasyonu nasıl yönetebilir, toplumsal faydaya nasıl
+dönüştürebilirim?</li>
+<li><strong>İstihdam:</strong> İşgücünü sosyal yapı profili, sektörel
+dağılım ve yerel ekonominin özelliklerine göre nasıl kullanabilirim?
+İşsizliği nasıl aşabilirim, yeni iş alanlarını nasıl yaratabilirim?</li>
+<li><strong>Kentsel yapılar:</strong> Konut, işyeri, sanayi tesisi ve
+kamu yapılarını nasıl yerleştirmeliyim ki iktisadi açıdan etkin bir
+kentsel sistem oluşsun? (Ders 2’deki yer seçimi mantığı.)</li>
+<li><strong>Mülkiyet:</strong> Kapitalist bir toplumun temelini
+oluşturan mülkiyet ilişkilerini toplumsal fayda için nasıl
+kullanabilirim? Kamu arazilerini planın kamusal gereklilikleriyle nasıl
+ilişkilendirebilirim? Özel mülkiyeti yatırıma dönüştürme olanakları
+nelerdir?</li>
+<li><strong>Fiziki gelişme ve büyüme:</strong> Kentin fiziki gelişmesini
+nasıl kurgulamalıyım ki en uygun kent büyüklüğüne en olanaklı seçenekle
+ulaşayım? (Ders 1, 2.5’teki optimum kent büyüklüğü tartışması.)</li>
+<li><strong>Altyapı ve ulaşım:</strong> Altyapı ve ulaşım yatırımlarını
+kentsel gelişmeye uygun ve hakça olanaklar sağlayacak biçimde nasıl
+gerçekleştirebilirim? Bu yatırımlar hedeflediğim arz-talep dengesini
+kurmama nasıl yardımcı olur?</li>
+</ul>
+<p>Bu sorulara yanıt bulabilmek için ekonomik hedeflere yönelik kentsel
+politikalar belirlenir, bu politikalar mekânla ilişkilendirilerek
+kararlara dönüştürülür ve kararlar plana işlenir. <strong>Politikalar
+plan yapmış olmak için değil, soru ve sorunlara çözüm oluşturmak için
+belirlenir.</strong> Bu nedenle ekonomik analiz planın sonunda yapılan
+bir “sağlama” değil, planın en başındaki bir girdidir.</p>
+<h2 id="ders-3--kentsel-ekonomik-analizin-öğeleri">Kentsel ekonomik analizin
+öğeleri</h2>
+<p>Politikaların belirlenmesi için ayrıntılı kentsel ve iktisadi analiz
+gerekir. Böyle bir analiz için ilk akla gelen öğeler şunlardır (analiz
+yöntemleri atölye çalışmasında ayrıntılı ele alınacaktır):</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Analiz başlığı</th>
+<th>Bakılacak öğeler</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mevcut ekonomik yapı</td>
+<td>Sektörel analiz; ekonomik kaynakların kullanımı; işgücü ile işyeri
+arasındaki olası uyumsuzluklar; işsizlik; yatırım durumu; önemli
+tesisler</td>
+</tr>
+<tr class="even">
+<td>Bölgesel ekonomik ilişkiler</td>
+<td>Bölgesel ekonomi içindeki yeri; çevre yerleşmelerle ekonomik
+ilişkiler, yarışma ve bütünleşme; ulaşım ve iletişim olanakları</td>
+</tr>
+<tr class="odd">
+<td>Arazi kullanımı ve altyapı</td>
+<td>Mevcut arazi kullanımının ekonomik analizi; altyapı; konut ve işyeri
+arz-talebi; fiyatlar ve çevre kentlerle karşılaştırma; gelişme
+olanakları; koruma alanları</td>
+</tr>
+<tr class="even">
+<td>Ekonomik kısıtlar ve olanaklar</td>
+<td>Yasal engeller ve teşvikler; işgücü ve yatırım profilindeki
+yetersizlikler ve avantajlar; bölgesel kısıtlar ve avantajlar; doğal ve
+turistik kaynaklar; yatırım için çekicilik</td>
+</tr>
+<tr class="odd">
+<td>Kamu maliyesi</td>
+<td>Belediye bütçesi ve finansman olanakları</td>
+</tr>
+</tbody>
+</table>
+<h2
+id="ders-3--kalkınma-paradigmasının-iflası-ve-küreselleşmenin-kayıtsız-koşulsuz-kabulü">Kalkınma
+paradigmasının iflası ve küreselleşmenin kayıtsız koşulsuz kabulü</h2>
+<p>Bir refah devleti olmayı hiçbir zaman tam anlamıyla başaramamış olan
+Türkiye’de kalkınma iktisadı 1980’lerin ortalarına kadar ithal ikameci
+politikalar çerçevesinde dışarıya az bağımlılığı hedeflemiş; bölgesel
+dengeleri gözeterek öncelikli sektör ve sanayileri belirleyip
+desteklemiş; güçlü bir devletçilik anlayışıyla yatırımlara yönelmiş;
+tekel oluşumlarına izin vermiş ve kitlelerin daha kolay iş bulmasını
+sağlayan Fordist üretim biçimini esas almıştır.</p>
+<p>Küreselleşme sürecine girildikçe, ekonomide kapalılığı ya da sınırlı
+açılmayı öngören kalkınma paradigmasının “iflasından” söz edilir
+olmuştur. Bu görüşe göre korumacılığa dayalı bir kalkınma iktisadı,
+ulusal ekonomi kapalı ya da sınırlı açık tutulduğu sürece işleyebilir.
+Gerçekten de iç rekabetin sınırlı olması korumacı yapının zayıf
+yönlerini gizleyebilmiş; 1980 sonrasında dışa açılma ise beraberinde
+yüksek enflasyon ve devalüasyonu getirmiştir.</p>
+<p>Küreselleşme ise sermayenin sınırsız ve engelsiz dolaşımı üzerine
+kuruludur. Ulusal ekonomilerde açıklık esastır; devletçilik ve
+korumacılık kabul edilemez. Zayıf sektörlerin piyasa koşullarına uygun
+olarak dönüşmesi ya da yok olması beklenir. Verimlilik ve etkinlik temel
+kurallardır; devletin piyasaya müdahalesi en aza indirilir.
+Kolaylaştırıcı ve zorunlu olanlar (altyapı, ulaşım, donatı) dışında
+yatırımların tamamı özel sektörden beklenir. Bölgesel dengeler
+gözetilmez; bölgeler ve kentler arasında yarışma esastır. Kitlelerin iş
+güvencesinin olmadığı post-Fordist üretim biçimi kabul görmüştür.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kalkınma iktisadı</th>
+<th>Küreselleşme süreci</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Karma ekonomi</td>
+<td>Serbest piyasa ekonomisi</td>
+</tr>
+<tr class="even">
+<td>Refah devleti</td>
+<td>Kolaylaştırıcı devlet</td>
+</tr>
+<tr class="odd">
+<td>Merkezi yönetim</td>
+<td>Yerinden yönetim</td>
+</tr>
+<tr class="even">
+<td>Piyasaya güçlü devlet müdahalesi</td>
+<td>Piyasaya en az devlet müdahalesi</td>
+</tr>
+<tr class="odd">
+<td>Kapalı ya da kısmen açık, ithal ikameci ekonomi</td>
+<td>Açık ekonomi; sermaye ve malların serbest dolaşımı</td>
+</tr>
+<tr class="even">
+<td>Bağımsız ya da az bağımlı</td>
+<td>Bağımlı</td>
+</tr>
+<tr class="odd">
+<td>Bölgeler arası denge</td>
+<td>Bölgeler arası yarışma</td>
+</tr>
+<tr class="even">
+<td>Öncelikli sanayi ve sektörler</td>
+<td>Yatırıma bağlı sektörel gelişme</td>
+</tr>
+<tr class="odd">
+<td>Koruma politikaları, sınırlı rekabet</td>
+<td>Gümrük duvarlarının kalkması, sınırsız rekabet</td>
+</tr>
+<tr class="even">
+<td>Fordist üretim biçimi</td>
+<td>Post-Fordist (esnek) üretim biçimi</td>
+</tr>
+<tr class="odd">
+<td>İş güvencesi, sendikalaşma</td>
+<td>İş kaybetme tehlikesi, sendikasızlaşma</td>
+</tr>
+<tr class="even">
+<td>Tekelleşme eğilimi</td>
+<td>Çok aktörlü piyasa</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fordizmden esnek birikime.</strong> Bu dönüşümün arkasında
+bir üretim biçimi değişimi vardır. 1914’te Henry Ford, Michigan’daki
+fabrikasında montaj hattı üzerinde sekiz saatlik vardiya düzenine geçer.
+Taylor’ın (1911) işi kesin olarak tanımlanmış parçalara bölen “bilimsel
+yönetim” ilkelerini montaj hattına uygulayan bu düzen, büyük
+fabrikalarda kitlesel üretimi ve buna bağlı olarak kitlesel tüketimi
+getirir. Daha ucuza tüketme olanağına ve daha çok boş zamana sahip işçi,
+hem pazarı genişletir hem de sistemin sürekliliğine katkı verir.
+Gramsci’ye göre Fordist üretim, belirli bir yaşama, düşünme ve hissetme
+biçimini de beraberinde getirir.</p>
+<p>1973 krizi, İkinci Dünya Savaşı sonrasının bu birikim rejimini sarsar
+ve esnek üretime geçişi başlatır. Bu geçiş üç farklı biçimde
+yorumlanmıştır: Piore ve Sabel (1984) yeni teknolojilerin üretim ve iş
+ilişkilerini radikal biçimde yeniden kurduğunu (“Üçüncü İtalya” örneği)
+savunurken; ikinci bir görüş esnekliği emeğe yönelik ideolojik bir
+saldırının meşrulaştırma aracı olarak görür; üçüncü görüş ise içinde
+bulunduğumuz dönemi Fordizm ile esnek üretimin, geleneksel ve modern iş
+ilişkilerinin bir arada var olduğu bir geçiş dönemi olarak tanımlar.
+Lash ve Urry (1987) bu dönüşümü “örgütlü kapitalizmden örgütsüz
+kapitalizme” geçiş olarak adlandırır.</p>
+<figure>
+<img loading="lazy" src="fig/pl04_fordizm.png"
+alt="Şekil 3.2 · Üretim biçimi değiştikçe kent de değişir" />
+<figcaption aria-hidden="true">Şekil 3.2 · Üretim biçimi değiştikçe kent
+de değişir</figcaption>
+</figure>
+<p>Küreselleşme kavramının kendisi de tartışmalıdır: Kimileri
+küreselleşmenin abartıldığını ve ulus-devletlerin hâlâ belirleyici
+olduğunu savunurken (Hirst ve Thompson, 1996), kimileri “sınırsız bir
+dünyanın” geldiğini ilan etmiştir (Ohmae, 1990). Son on yıllarda
+küreselleşme bir yandan her sorunun nedeni, öte yandan her sorunun
+reçetesi olarak sunulmuştur.</p>
+<h2 id="ders-3--küreselleşmenin-kentsel-mekâna-etkileri">Küreselleşmenin kentsel
+mekâna etkileri</h2>
+<p>Yeniden yapılanması kaçınılmaz hale gelen aktörlerden biri de
+kentlerdir. Küreselleşme sürecinde kentler kendilerine biçilen yeni
+roller ve küreselleşmenin doğrudan etkileriyle yüzleşmek durumundadır.
+İlk akla gelen etkiler şunlardır:</p>
+<ul>
+<li><strong>Eşitsizlik:</strong> Küreselleşmenin en önemli etkisidir.
+Ülkeler arasından başlayarak bölgeler, kentler, semtler ve insanlar
+arasına kadar çeşitli ölçeklerde görülür.</li>
+<li><strong>Sektörel dönüşüm:</strong> Kentte sanayisizleşme ve
+hizmetler sektörünün, öncelikle finans, sigortacılık ve gayrimenkulün
+(FIRE) ve reklam, muhasebe, danışmanlık, hukuk gibi üretici hizmetlerin
+hızla gelişmesi (Sassen, 1991). Açığa çıkan işgücünün sorunları,
+özelleştirme politikaları, mekânın yeniden düzenlenmesi ve yeni
+teknoloji altyapısı öncelikli sorunlardır. Sanayinin kenti terk etmesi
+ise kentsel çevre sorunlarını azaltabilir.</li>
+<li><strong>Yarışmacı kentler:</strong> Kentler yatırım için amansız bir
+yarışa girmiş, yabancı yatırımcıyı çekmek için teşvikler ve tanıtım
+yolları geliştirmiştir. Harvey (1989) bu dönüşümü kent yönetiminin
+“yöneticilikten girişimciliğe” geçişi olarak adlandırır. Küreselleşme
+yarışmayı esas alır; yarışamayanlar elenir.</li>
+<li><strong>Yerelleşme:</strong> Küreselleşmenin yarattığı sorunlara bir
+tepki ve çözüm yolu olarak gelişmiştir: yerel olanın değerlendirilmesi,
+öne çıkarılması ve korunması.</li>
+<li><strong>Ulus-devletin yıpranması ve yerel yönetimlere
+özerklik:</strong> Sermaye hareketleri ulusal sınırları aşındırırken,
+kentler arası yarışma yerel yönetimlerin ekonomik ve siyasal özerklik
+talebini güçlendirmiştir.</li>
+<li><strong>Yönetişim ve ortaklık:</strong> Yönetişim çok aktörlü bir
+karar alma sürecine, ortaklık (genellikle kamu-özel sektör ortaklığı)
+ise kararların uygulanmasında kullanılan bir mekanizmaya işaret eder. Bu
+kavramların ekonomik coğrafyadaki kuramsal arka planı için kurumsalcı
+yaklaşımlara bakılabilir (Amin, 2001; MacLeod, 2001).</li>
+<li><strong>Kozmopolit yapı ve fiziki dönüşüm:</strong> Ofislerin
+gökdelenlerde toplanması, üst gelir gruplarının yüksek duvarlarla
+çevrili sitelere çekilmesi, çöküntü alanlarındaki yenileme ve
+soylulaştırma, farklı grupların kültürlerini mekâna yansıtması.</li>
+<li><strong>Küresel ve bölgesel kentler:</strong> Londra, New York ve
+Tokyo küresel ekonominin “emir ve kontrol merkezleri” olarak belirmiştir
+(Sassen, 1991); İstanbul gibi kentler ise bölgesel merkezler olarak bu
+statüye talip olmuştur.</li>
+</ul>
+<p>Bu etkilerin hepsinin her kent için geçerli olduğunu söylemek
+inandırıcı değildir; İstanbul ile Hakkari bu anlamda karşılaştırılamaz.
+Ancak değişen ekonomi-politik her iki kentte de yansımasını bulur:
+Küreselleşmenin Hakkari’ye daha fazla yoksulluk getirdiğini söylemek
+yanıltıcı olmaz. Bu nedenle bu etkilerin bilinmesi, herhangi bir kentin
+analiz, politika ve mekânsal karar süreçleri için kaçınılmazdır.
+İstanbul’un küresel kent söylemiyle yeniden kurulurken emek üzerinde
+yarattığı dönüşüm için Koçak (2011) iyi bir okumadır.</p>
+<blockquote>
+<p><strong>Tartışma:</strong> “İstanbul artık Ankara ile değil,
+Barselona ve Moskova ile yarışıyor” söylemi kimin söylemidir? Bu yarışta
+kaybedenler kimlerdir?</p>
+</blockquote>
+<h2 id="ders-3--rantı-yönetmek-plan-kararı-değer-artışı-ve-kamuya-dönüş">Rantı
+yönetmek: plan kararı, değer artışı ve kamuya dönüş</h2>
+<p>Ders 2’de gördüğümüz gibi arazinin değeri, büyük ölçüde konumundan,
+yani erişilebilirliğinden ve üzerinde neyin yapılabileceğinden doğar. Bu
+iki şeyi de büyük ölçüde <strong>plan kararları</strong> belirler. Bir
+imar değişikliği emsal ve yüksekliği artırdığında ya da bir metro hattı
+bir mahalleye ulaştığında, arsa sahibi hiçbir emek ya da yatırım
+harcamadan değer kazanır. Bu, <strong>kentsel ranttır</strong>. Harvey
+(1982), rantı sermaye birikiminin mekâna yansıdığı temel kanallardan
+biri olarak çözümler; Türkiye’de imar affı ve plan değişiklikleriyle
+büyüyen kentleşme deneyimi Şengül (2001) tarafından bu çerçevede
+tartışılmıştır.</p>
+<figure>
+<img loading="lazy" src="fig/pl02_rant_akisi.png"
+alt="Şekil 3.3 · Plan kararından değer artışına: rant kime gider?" />
+<figcaption aria-hidden="true">Şekil 3.3 · Plan kararından değer
+artışına: rant kime gider?</figcaption>
+</figure>
+<blockquote>
+<p><strong>Vaka: Metro geliyor.</strong> Bir mahalleye metro geldiğinde
+arsa fiyatlarının metrekare başına 1.000 TL’den 10.000 TL’ye çıktığını
+varsayalım (temsili sayılar). Bu 9.000 TL’lik artışın sahibi kimdir:
+arsa sahibi mi, metroyu kamu kaynağıyla yapan toplum mu?</p>
+</blockquote>
+<p>Değer artışının bir kısmını kamuya döndürmek için çeşitli araçlar
+geliştirilmiştir:</p>
+<ul>
+<li><strong>Değer artış payı ve vergiler:</strong> Plan değişikliğinden
+doğan değer artışının bir kısmının kamuya aktarılması. Türkiye’de 2019
+yılında 3194 sayılı İmar Kanunu’na bir değer artış payı düzenlemesi
+eklenmiştir (güncel mevzuat metninden teyit ediniz).</li>
+<li><strong>Düzenleme ortaklık payı (DOP):</strong> Arsa ve arazi
+düzenlemesinde parsellerden donatı alanları için bir pay ayrılması.</li>
+<li><strong>İmar hakkı aktarımı ve hava hakları:</strong> New York’ta
+kullanılmayan yapılaşma hakkı (“hava hakkı”) komşu parsele satılabilir.
+Böylece plan, piyasada alınıp satılan bir değere dönüşür; tarihî bir
+yapıyı korumak bu yolla finanse edilebilir, ama aynı mekanizma yoğunluğu
+başka yerde artırır.</li>
+<li><strong>Ray + mülk (Hong Kong):</strong> Hong Kong’da metro şirketi
+MTR, istasyon çevresinde geliştirme hakkını demiryolu gelmeden önceki
+arazi değerinden alır; hattı yaptıktan sonra artan değerle istasyon üstü
+konut, ofis ve alışveriş merkezleri geliştirir ve bu gelirle metroyu
+finanse eder. Ulaşım planlaması ile arazi kullanımı planlaması finansal
+olarak bütünleşmiştir.</li>
+</ul>
+<figure>
+<img loading="lazy" src="fig/pl03_ray_mulk.png"
+alt="Şekil 3.4 · Hong Kong “ray + mülk” modeli" />
+<figcaption aria-hidden="true">Şekil 3.4 · Hong Kong “ray + mülk”
+modeli</figcaption>
+</figure>
+<p>Ancak her model kendi sorularını getirir: Toplu taşıma bu biçimde
+finanse edildiğinde güzergâhlar ihtiyaca göre mi, rant potansiyeline
+göre mi belirlenir? Rant artışı düşük olan yoksul mahalleler metrosuz mu
+kalır? Bu durumda başka sübvansiyonlar gerekir mi? Rantın kamuya dönüşü,
+yalnızca teknik bir finansman sorusu değil, “kent kimin için?” sorusunun
+ta kendisidir.</p>
+<h2 id="ders-3--plan-iktisatla-uyuşmadığında-dört-uç-örnek">Plan iktisatla
+uyuşmadığında: dört uç örnek</h2>
+<p>Uç örnekler, iktisat ile planlama arasındaki ilişkiyi açıkça
+görmemizi sağlar.</p>
+<ul>
+<li><strong>Fordlândia (Brezilya, 1928):</strong> Henry Ford, kauçuk
+üretmek için Amazon ormanında sıfırdan bir Amerikan kasabası kurdu:
+standart evler, sıkı mesai düzeni, alkol yasağı. Yerel ekolojiyi (kauçuk
+ağaçlarını kırıp geçiren yaprak hastalığı) ve yerel kültürü yok sayan
+proje başarısız oldu ve terk edildi. Tepeden inme, tek tip bir üretim
+modeline dayalı planlama, yerel ekonomik ve toplumsal gerçeklikle
+örtüşmediğinde hayalet kente dönüşebilir.</li>
+<li><strong>Ordos-Kangbaşi (Çin):</strong> Geniş bulvarlar, büyük kamu
+binaları, ama uzun süre çok az insan. Talep olmadan arz yaratmanın ve
+büyümeyi inşaat yoluyla üretmeye çalışmanın mekânsal israfı, Ders 1’deki
+“büyüme ≠ kalkınma” tezinin somut bir örneğidir.</li>
+<li><strong>Venedik ve turistleşme:</strong> Fordlândia bir üretim
+kentiyse Venedik bir tüketim kentidir. Kentin ekonomisi büyük ölçüde
+turizme dayandığında konut kısa dönem kiralamaya döner, kiralar yerel
+çalışanların ödeyemeyeceği düzeye çıkar ve tarihî kentin kalıcı nüfusu
+azalır. Küresel sermaye (turist harcaması) yerel yaşamı finanse mi
+ediyor, yoksa onu tüketiyor mu?</li>
+<li><strong>Pruitt-Igoe (St. Louis):</strong> 1950’lerde övgüyle
+karşılanan bu sosyal konut projesi 1972’de yıkılmaya başlandı ve uzun
+süre “modernist mimarinin ölümü” olarak anıldı. <em>The Pruitt-Igoe
+Myth</em> belgeseli (Freidrichs, 2011) ise başarısızlığın asıl
+nedenlerinin mimariden çok bakım bütçelerinin kesilmesi, banliyöleşmeyle
+kent merkezinin yoksullaşması ve ırk ayrımcılığı olduğunu gösterir.
+Ders: Bir projenin iktisadi ve toplumsal sürdürülebilirliği, biçiminden
+bağımsız düşünülemez.</li>
+</ul>
+<blockquote>
+<p><strong>Atölye: Ölü AVM’yi kurtarmak.</strong> 2000’lerde yapılmış,
+100.000 m² kapalı alanlı bir AVM’nin dükkânlarının çoğu e-ticaretin
+yükselişiyle boşalmıştır. Yıkmak çok pahalıdır. Sınıf üç gruba ayrılır
+ve her grup yapıyı satın almak isteyen bir konsorsiyumu temsil eder: (1)
+<strong>eğitim kampüsü</strong> (dükkânlar sınıf, sinemalar amfi olur;
+gelir düşüktür ama çevreye genç nüfus ve kafe-kitapçı canlılığı gelir),
+(2) <strong>lojistik ve veri merkezi</strong> (kira geliri yüksektir ama
+mahalleye kamyon trafiği gelir), (3) <strong>yaşlı bakım ve sağlık
+köyü</strong> (yaşlanan nüfusun ihtiyacı; koridorlar yürüyüş parkuruna
+dönüşür). Her grup finansal sürdürülebilirliğini ve dışsallıklarını
+sunar. Plancı olarak hangisini seçerdiniz? Hangi “ekonomik değer” kamu
+yararınadır?</p>
+</blockquote>
+<p><strong>Dersin ana mesajları</strong></p>
+<ol type="1">
+<li><strong>Her plan bir kaynak dağılımı kararıdır:</strong> Fırsat
+maliyeti olmayan bir çizgi yoktur; plancının görevi bu maliyeti görünür
+kılmaktır.</li>
+<li><strong>Planlamanın iktisadi gerekçesi piyasa
+başarısızlıklarıdır:</strong> Kamu malları, dışsallıklar, koordinasyon
+ve dağılım sorunları kentsel arazide yoğunlaşır.</li>
+<li><strong>Rant planla üretilir; kime gideceği de bir plan
+kararıdır:</strong> Değer artışını kamuya döndürmeyen bir planlama,
+büyüme makinesinin aracına dönüşür.</li>
+<li><strong>Ekonomik dinamikleri anlamayan bir plan,</strong>
+yatırımcıyı ve kaynağı tanımayan bir plan, duvara asılan güzel bir
+resimden öteye gidemez; ama yalnızca yatırımcıyı tanıyan bir plan da
+kamu yararını kaybeder.</li>
+</ol>
+<p><strong>Tartışma soruları</strong></p>
+<ol type="1">
+<li>Yaşadığınız kentte son on yılda yapılan bir plan değişikliğini
+bulun. Değer artışı kime kaldı?</li>
+<li>Central Park örneğindeki “vazgeçme iradesini” İstanbul’da hangi
+alanlar için savunurdunuz?</li>
+<li>Hong Kong modelinin İstanbul metrosuna uygulanmasının olası
+yararları ve riskleri nelerdir?</li>
+<li>Kalkınma iktisadı ile küreselleşme sürecini karşılaştıran tablodaki
+hangi satırlar sizin kentinizde en çok görünür?</li>
+<li>Yaşadığınız semtte son on yılda açılan dükkânlara (üçüncü dalga
+kahveciler, zincir marketler) ve kapananlara (terzi, tuhafiye) bakın. Bu
+değişim hizmetler sektörünün dönüşümü ve küreselleşme ile nasıl
+örtüşüyor?</li>
+</ol>
+
+</section>
+<section class="chapter" id="sec-sozluk" data-sec="sozluk" data-label="Kavram sözlüğü" data-sub="Aranabilir" hidden>
+<h1>Kavram sözlüğü</h1>
+<p class="lede">Üç dersin anahtar kavramları. Metinde altı noktalı çizgili kavramların üzerine gelince ya da dokununca kısa tanımı görünür. Sözlük dönem boyunca güncellenecek; eklenmesini istediğiniz kavramları derste iletebilirsiniz.</p>
+<div class="gtools">
+  <label class="sr" for="gq">Sözlükte ara</label>
+  <input id="gq" type="search" placeholder="Kavram ya da tanımda ara: rant, eşik, Fordizm…" autocomplete="off">
+  <div class="chips" role="group" aria-label="Derse göre süz">
+    <button type="button" class="chip on" data-n="0">Tümü</button>
+    <button type="button" class="chip" data-n="1">Ders 1</button>
+    <button type="button" class="chip" data-n="2">Ders 2</button>
+    <button type="button" class="chip" data-n="3">Ders 3</button>
+  </div>
+</div>
+<p class="gcount" id="gcount"></p>
+<dl id="glist" class="glist"></dl>
+</section>
+<section class="chapter" id="sec-kaynakca" data-sec="kaynakca" data-label="Kaynakça" data-sub="APA 7" hidden>
+<h1 id="kaynakca--kaynakça">KAYNAKÇA</h1>
+<p>Kaynakça APA 7 biçimindedir. Dersin temel kitapları Ertürk ve Sam
+(2016) ile Kılınçaslan’dır (2018). Künyesinin bir kısmı birincil
+kaynaktan henüz doğrulanamamış eserler † ile işaretlenmiştir.</p>
+<h2 id="kaynakca--temel-ders-kitapları">Temel ders kitapları</h2>
+<ul>
+<li>Ertürk, H., &amp; Sam, N. (2016). <em>Kent ekonomisi</em>
+(Güncellenmiş 5. bs.). Ekin Yayınevi.</li>
+<li>Kılınçaslan, İ. (2018). <em>Kent ekonomisi: Sektörlerin gelişimi,
+ekonomik coğrafya, arazi ekonomisi, yapısal analiz</em> (2. bs.).
+Ninova.</li>
+</ul>
+<h2 id="kaynakca--ders-1-büyüme-kalkınma-ve-küçülme">Ders 1 · Büyüme, kalkınma ve
+küçülme</h2>
+<ul>
+<li>Aalbers, M. B. (2013). Neoliberalism is dead… long live
+neoliberalism! <em>International Journal of Urban and Regional Research,
+37</em>(3), 1083–1090. https://doi.org/10.1111/1468-2427.12065</li>
+<li>Alonso, W. (1971). The economics of urban size. <em>Papers of the
+Regional Science Association, 26</em>(1), 67–83.</li>
+<li>Altshuler, A. (1965). The goals of comprehensive planning.
+<em>Journal of the American Institute of Planners, 31</em>(3),
+186–195.</li>
+<li>Amin, S. (1976). <em>Unequal development: An essay on the social
+formations of peripheral capitalism</em>. Monthly Review Press.</li>
+<li>Azgün, S. (2018). <em>Büyüme ve kalkınma iktisadı</em>. Seçkin.
+†</li>
+<li>Bilsel, F. C., &amp; Bilsel, S. G. (2018). Greater Istanbul
+metropolitan area planning experience (1965–1980). <em>International
+Planning History Society Proceedings, 18</em>.
+https://journals.open.tudelft.nl/iphs/article/view/2721</li>
+<li>Bozkurt, S. G., Kusak, L., &amp; Akkemik, Ü. (2023). Investigation
+of land cover (LC)/land use (LU) change affecting forest and seminatural
+ecosystems in Istanbul (Turkey) metropolitan area between 1990 and 2018.
+<em>Environmental Monitoring and Assessment, 195</em>(1).
+https://doi.org/10.1007/s10661-022-10785-3</li>
+<li>Brenner, N., &amp; Theodore, N. (2002). Cities and the geographies
+of “actually existing neoliberalism”. <em>Antipode, 34</em>(3),
+349–379.</li>
+<li>Cardoso, F. H., &amp; Faletto, E. (1979). <em>Dependency and
+development in Latin America</em>. University of California Press.</li>
+<li>D’Alisa, G., Demaria, F., &amp; Kallis, G. (Ed.). (2015).
+<em>Degrowth: A vocabulary for a new era</em>. Routledge. (Türkçe
+çevirisi: <em>Küçülme: Yeni bir çağ için kavram dağarcığı</em>) †</li>
+<li>Elmas Arslan, G. (2013). Ekonomik büyüme, kalkınma ve gelir
+dağılımı. <em>Hitit Üniversitesi Sosyal Bilimler Enstitüsü Dergisi,
+6</em>(2), 45–52.
+https://dergipark.org.tr/tr/pub/hititsosbil/article/101014</li>
+<li>Escobar, A. (1995). <em>Encountering development: The making and
+unmaking of the Third World</em>. Princeton University Press.</li>
+<li>Faludi, A. (2000). The performance of spatial planning. <em>Planning
+Practice and Research, 15</em>(4), 299–318.</li>
+<li>Frank, A. G. (1966). The development of underdevelopment.
+<em>Monthly Review, 18</em>(4), 17–31.</li>
+<li>Georgescu-Roegen, N. (1971). <em>The entropy law and the economic
+process</em>. Harvard University Press.</li>
+<li>Gürbüz Atlar, Ö. (2024). Büyüme hegemonyasına alternatif olarak
+küçülme: Kent, mekân ve planlama perspektifinden bir değerlendirme.
+<em>Planlama, 34</em>(2), 83–99.
+https://doi.org/10.14744/planlama.2024.28000</li>
+<li>Haase, A., Rink, D., Grossmann, K., Bernt, M., &amp; Mykhnenko, V.
+(2014). Conceptualizing urban shrinkage. <em>Environment and Planning A,
+46</em>(7), 1519–1534.</li>
+<li>Haberl, H., Wiedenhofer, D., Virág, D., Kalt, G., Plank, B.,
+Brockway, P., … Creutzig, F. (2020). A systematic review of the evidence
+on decoupling of GDP, resource use and GHG emissions, part II:
+Synthesizing the insights. <em>Environmental Research Letters,
+15</em>(6), 065003.</li>
+<li>Harvey, D. (2005). <em>A brief history of neoliberalism</em>. Oxford
+University Press.</li>
+<li>Healey, P. (1997). <em>Collaborative planning: Shaping places in
+fragmented societies</em>. Macmillan.</li>
+<li>Hickel, J. (2020). <em>Less is more: How degrowth will save the
+world</em>. William Heinemann.</li>
+<li>Hirschman, A. O. (1958). <em>The strategy of economic
+development</em>. Yale University Press.</li>
+<li>Jackson, T. (2017). <em>Prosperity without growth: Foundations for
+the economy of tomorrow</em> (2. bs.). Routledge.</li>
+<li>Kallis, G. (2018). <em>Degrowth</em>. Agenda Publishing.</li>
+<li>Koyuncu, M., &amp; Özar, Ş. (2020). <em>Büyümemek mümkün mü?
+“Ekonomik küçülme fikri” üzerine tartışmalar</em>. Columbia Global
+Centers İstanbul. †</li>
+<li>Kuznets, S. (1955). Economic growth and income inequality. <em>The
+American Economic Review, 45</em>(1), 1–28.</li>
+<li>Latouche, S. (2011). <em>Kanaatkâr bolluk toplumuna doğru: Küçülme
+üzerine yanlış yorumlar ve tartışmalar</em> (T. Karakaş, Çev.). †</li>
+<li>Lewis, W. A. (1954). Economic development with unlimited supplies of
+labour. <em>The Manchester School, 22</em>(2), 139–191.</li>
+<li>Logan, J. R., &amp; Molotch, H. L. (1987). <em>Urban fortunes: The
+political economy of place</em>. University of California Press.</li>
+<li>Meadows, D. H., Meadows, D. L., Randers, J., &amp; Behrens, W. W.,
+III. (1972). <em>The limits to growth</em>. Universe Books.</li>
+<li>Molotch, H. (1976). The city as a growth machine: Toward a political
+economy of place. <em>American Journal of Sociology, 82</em>(2),
+309–332.</li>
+<li>Myrdal, G. (1957). <em>Economic theory and under-developed
+regions</em>. Duckworth.</li>
+<li>Nelson, A., &amp; Schneider, F. (Ed.). (2019). <em>Housing for
+degrowth: Principles, models, challenges and opportunities</em>.
+Routledge.</li>
+<li>Peck, J., &amp; Tickell, A. (2002). Neoliberalizing space.
+<em>Antipode, 34</em>(3), 380–404.</li>
+<li>Perroux, F. (1955). Note sur la notion de “pôle de croissance”.
+<em>Économie Appliquée, 8</em>, 307–320.</li>
+<li>Prebisch, R. (1950). <em>The economic development of Latin America
+and its principal problems</em>. United Nations.</li>
+<li>Raworth, K. (2017). <em>Doughnut economics: Seven ways to think like
+a 21st-century economist</em>. Random House Business.</li>
+<li>Richardson, H. W. (1973). <em>The economics of urban size</em>.
+Saxon House.</li>
+<li>Richardson, K., Steffen, W., Lucht, W., Bendtsen, J., Cornell, S.
+E., Donges, J. F., … Rockström, J. (2023). Earth beyond six of nine
+planetary boundaries. <em>Science Advances, 9</em>(37), eadh2458.</li>
+<li>Rockström, J., Steffen, W., Noone, K., Persson, Å., Chapin, F. S.,
+III, Lambin, E. F., … Foley, J. A. (2009). A safe operating space for
+humanity. <em>Nature, 461</em>, 472–475.</li>
+<li>Rostow, W. W. (1960). <em>The stages of economic growth: A
+non-communist manifesto</em>. Cambridge University Press.</li>
+<li>Sakschewski, B., vd. (2025). <em>Planetary health check 2025: A
+scientific assessment of the state of the planet</em>. Planetary
+Boundaries Science. https://doi.org/10.48485/PIK.2025.017</li>
+<li>Savini, F. (2021). Towards an urban degrowth: Habitability, finity
+and polycentric autonomism. <em>Environment and Planning A: Economy and
+Space, 53</em>(5), 1076–1095.
+https://doi.org/10.1177/0308518X20981391</li>
+<li>Sen, A. (1999). <em>Development as freedom</em>. Oxford University
+Press.</li>
+<li>Seydanlıoğlu, A., &amp; Turgut, S. (2017). Türkiye kentleri için
+kentsel büyüme yönetimi sistemi ve İstanbul örneği. <em>Megaron,
+12</em>(3), 429–442. https://doi.org/10.5505/megaron.2017.94547</li>
+<li>Strateji ve Bütçe Başkanlığı. (2018). <em>Mekânsal planlama
+sistemine ilişkin değerlendirme raporu</em>. https://www.sbb.gov.tr</li>
+<li>Tekçe, M. (2024). Sınırsız büyüme paradigmasına yükselen bir itiraz:
+“Büyümeme”. <em>Ekonomi-tek, 13</em>(1), 122–139.</li>
+<li>van den Bergh, J. C. J. M. (2011). Environment versus growth: A
+criticism of “degrowth” and a plea for “a-growth”. <em>Ecological
+Economics, 70</em>(5), 881–890.</li>
+<li>Williamson, J. G. (1965). Regional inequality and the process of
+national development: A description of the patterns. <em>Economic
+Development and Cultural Change, 13</em>(4, Part 2), 1–84.</li>
+<li>World Commission on Environment and Development. (1987). <em>Our
+common future</em>. Oxford University Press.</li>
+<li>Xue, J. (2014). Is eco-village/urban village the future of a
+degrowth society? An urban planner’s perspective. <em>Ecological
+Economics, 105</em>, 130–138.</li>
+</ul>
+<h2 id="kaynakca--ders-2-yer-seçimi">Ders 2 · Yer seçimi</h2>
+<ul>
+<li>Alonso, W. (1964). <em>Location and land use: Toward a general
+theory of land rent</em>. Harvard University Press.</li>
+<li>Brueckner, J. K., Thisse, J.-F., &amp; Zenou, Y. (1999). Why is
+central Paris rich and downtown Detroit poor? An amenity-based theory.
+<em>European Economic Review, 43</em>(1), 91–107.</li>
+<li>Christaller, W. (1966). <em>Central places in southern Germany</em>
+(C. W. Baskin, Çev.). Prentice-Hall. (Özgün eser 1933’te
+yayımlanmıştır)</li>
+<li>Duranton, G., &amp; Puga, D. (2004). Micro-foundations of urban
+agglomeration economies. J. V. Henderson ve J.-F. Thisse (Ed.),
+<em>Handbook of regional and urban economics</em> (C. 4, s. 2063–2117)
+içinde. Elsevier.</li>
+<li>Harvey, D. (1982). <em>The limits to capital</em>. Basil
+Blackwell.</li>
+<li>Hotelling, H. (1929). Stability in competition. <em>The Economic
+Journal, 39</em>(153), 41–57.</li>
+<li>Jacobs, J. (1969). <em>The economy of cities</em>. Random
+House.</li>
+<li>Krugman, P. (1991). Increasing returns and economic geography.
+<em>Journal of Political Economy, 99</em>(3), 483–499.</li>
+<li>Lösch, A. (1954). <em>The economics of location</em> (W. H. Woglom
+&amp; W. F. Stolper, Çev.). Yale University Press. (Özgün eser 1940’ta
+yayımlanmıştır)</li>
+<li>Marshall, A. (1890). <em>Principles of economics</em>.
+Macmillan.</li>
+<li>Massey, D. (1984). <em>Spatial divisions of labour: Social
+structures and the geography of production</em>. Macmillan.</li>
+<li>Pred, A. (1967). <em>Behavior and location: Foundations for a
+geographic and dynamic location theory, Part I</em>. Gleerup.</li>
+<li>von Thünen, J. H. (1966). <em>Von Thünen’s isolated state</em> (C.
+M. Wartenberg, Çev.; P. Hall, Ed.). Pergamon Press. (Özgün eser 1826’da
+yayımlanmıştır)</li>
+<li>Weber, A. (1929). <em>Alfred Weber’s theory of the location of
+industries</em> (C. J. Friedrich, Çev.). University of Chicago Press.
+(Özgün eser 1909’da yayımlanmıştır)</li>
+</ul>
+<h2 id="kaynakca--ders-3-iktisat-ve-kent-planlama">Ders 3 · İktisat ve kent
+planlama</h2>
+<ul>
+<li>Amin, A. (2001). Moving on: Institutionalism in economic geography.
+<em>Environment and Planning A, 33</em>(7), 1237–1241.
+https://doi.org/10.1068/a34108</li>
+<li>Freidrichs, C. (Yönetmen). (2011). <em>The Pruitt-Igoe myth</em>
+[Belgesel film]. Unicorn Stencil.</li>
+<li>Friedman, M. (1975). <em>There’s no such thing as a free lunch</em>.
+Open Court.</li>
+<li>Harvey, D. (1989). From managerialism to entrepreneurialism: The
+transformation in urban governance in late capitalism. <em>Geografiska
+Annaler: Series B, Human Geography, 71</em>(1), 3–17.</li>
+<li>Hirst, P., &amp; Thompson, G. (1996). <em>Globalization in
+question</em>. Polity Press.</li>
+<li>Jacobs, J. (2011). <em>Büyük Amerikan şehirlerinin ölümü ve
+yaşamı</em> (B. Doğan, Çev.). Metis. (Özgün eser 1961’de yayımlanmıştır)
+†</li>
+<li>Klosterman, R. E. (1985). Arguments for and against planning.
+<em>Town Planning Review, 56</em>(1), 5–20.</li>
+<li>Koçak, H. (2011). İstanbul “emeksizleştirilirken”. <em>İstanbul
+Üniversitesi Siyasal Bilgiler Fakültesi Dergisi</em>, (44), 41–48.</li>
+<li>Lash, S., &amp; Urry, J. (1987). <em>The end of organized
+capitalism</em>. Polity Press.</li>
+<li>MacLeod, G. (2001). Beyond soft institutionalism: Accumulation,
+regulation, and their geographical fixes. <em>Environment and Planning
+A, 33</em>(7), 1145–1167. https://doi.org/10.1068/a32194</li>
+<li>Manisalı, E. (1991). [Eser adı ve yayınevi teyit edilmeli.] †</li>
+<li>Ohmae, K. (1990). <em>The borderless world: Power and strategy in
+the interlinked economy</em>. Harper Business.</li>
+<li>Piore, M. J., &amp; Sabel, C. F. (1984). <em>The second industrial
+divide: Possibilities for prosperity</em>. Basic Books.</li>
+<li>Samuelson, P. A. (1980). <em>Economics</em> (11. bs.). McGraw-Hill.
+†</li>
+<li>Sassen, S. (1991). <em>The global city: New York, London,
+Tokyo</em>. Princeton University Press.</li>
+<li>Smith, A. (1776). <em>An inquiry into the nature and causes of the
+wealth of nations</em>. W. Strahan &amp; T. Cadell.</li>
+<li>Şengül, H. T. (2001). <em>Kentsel çelişki ve siyaset: Kapitalist
+kentleşme süreçleri üzerine yazılar</em>. WALD.</li>
+<li>Taylor, F. W. (1911). <em>The principles of scientific
+management</em>. Harper &amp; Brothers.</li>
+</ul>
+<h2 id="kaynakca--veri-kaynakları-ve-mevzuat">Veri kaynakları ve mevzuat</h2>
+<ul>
+<li>Türkiye İstatistik Kurumu. (2025). <em>İl bazında gayrisafi yurt içi
+hasıla, 2024</em> [Haber bülteni]. https://www.tuik.gov.tr</li>
+<li>Türkiye İstatistik Kurumu. (2025). <em>Gelir ve yaşam koşulları
+araştırması, 2025</em> [Haber bülteni]. https://www.tuik.gov.tr</li>
+<li>United Nations Development Programme. (2025). <em>Human development
+report 2025: Türkiye country note</em>. https://www.undp.org</li>
+<li>World Bank. (2026). <em>GDP per capita (current US$) – Türkiye</em>
+[Veri seti]. FRED serisi PCAGDPTRA646NWDB.
+https://fred.stlouisfed.org/series/PCAGDPTRA646NWDB</li>
+<li>Oxford Economics. (2025, 2026). <em>Global cities index</em>
+(aktaran: DHA, 21.05.2025; Ekonomi Gazetesi, 24.10.2026). [Birincil
+rapordan teyit edilmeli]</li>
+<li>Cittaslow Türkiye. (t.y.). <em>Üye kentler</em>. Erişim tarihi 27
+Ekim 2026, https://cittaslowturkiye.org/tr/uye-kentler/</li>
+<li>Global Ecovillage Network. (t.y.). <em>Turkey: Roads to
+sustainability – Ecovillage Güneşköy</em>. https://ecovillage.org</li>
+<li>Mevzuat: 3194 sayılı İmar Kanunu; 5366 sayılı Kanun (2005); 5393
+sayılı Belediye Kanunu (2005); 6306 sayılı Afet Riski Altındaki
+Alanların Dönüştürülmesi Hakkında Kanun (2012). Güncel metinler:
+https://www.mevzuat.gov.tr</li>
+</ul>
+
+</section>
+</main>
+</div>
+<script>
+(function(){
+var GLOSS=[{"k": "A-büyüme (a-growth)", "d": "Büyümeyi ne hedef ne de düşman sayan, büyümeye karşı \"agnostik\" tutum (van den Bergh, 2011).", "n": 1}, {"k": "Ağırlık kaybeden hammadde", "d": "Üretim sırasında ağırlığının bir kısmını kaybeden girdi (ör. demir cevheri, kömür); Weber'e göre fabrikayı hammaddeye çeker.", "n": 2}, {"k": "Ara mal", "d": "Başka bir malın üretiminde girdi olarak kullanılan hammadde, yarı mamul veya enerji; GSYH hesabında çift saymayı önlemek için düşülür.", "n": 1}, {"k": "Ayrışma (decoupling)", "d": "Ekonomik büyümenin kaynak kullanımı ve emisyonlardan bağımsızlaşması; mutlak ayrışmada büyüme sürerken çevresel baskı azalır.", "n": 1}, {"k": "Bağımlılık kuramı", "d": "Çevre ülkelerin merkez ülkelere yapısal bağımlılığını ve eşitsiz mübadeleyi açıklayan kalkınma kuramı.", "n": 1}, {"k": "Bakım ekonomisi", "d": "Kâr yerine insanlara, topluma ve doğaya bakımı merkeze alan ekonomi anlayışı.", "n": 1}, {"k": "Büyüme yönetimi", "d": "Kentsel büyümeyi yasaklamadan yönlendiren araçlar bütünü (yeşil kuşak, kentsel büyüme sınırı, aşamalı altyapı).", "n": 1}, {"k": "Cittaslow (yavaş kent)", "d": "Yerel değerleri, yavaş yaşamı ve sürdürülebilirliği öne çıkaran uluslararası kentler ağı; 1999'da İtalya'da kuruldu.", "n": 1}, {"k": "Değer artışı (plan kaynaklı)", "d": "Bir plan kararı (imar değişikliği, ulaşım yatırımı) sonucunda arsa sahibinin emek ya da yatırım harcamadan elde ettiği değer artışı.", "n": 3}, {"k": "Değer artış payı", "d": "Plan kararıyla oluşan değer artışının bir kısmının kamuya aktarılmasını sağlayan araç.", "n": 3}, {"k": "Değişim değeri / kullanım değeri", "d": "Bir mekânın piyasada alınıp satılırken taşıdığı değer (değişim) ile orada yaşayanlar için gündelik yaşamdaki yararı (kullanım).", "n": 1}, {"k": "Dışsallık", "d": "Bir faaliyetin üçüncü taraflara yüklediği, piyasa fiyatına yansımayan maliyet (negatif) ya da fayda (pozitif).", "n": 1}, {"k": "Düzenleme ortaklık payı (DOP)", "d": "Arsa ve arazi düzenlemesinde, parsellerden yol, park, okul gibi donatı alanları için kesilen pay.", "n": 3}, {"k": "Eko-topluluk", "d": "Ekolojik, sosyal ve ekonomik sürdürülebilirlik ilkeleriyle yaşayan küçük ölçekli topluluk.", "n": 1}, {"k": "Entropi", "d": "Bir sistemdeki düzensizliğin ve kullanılamaz hale gelen enerjinin ölçüsü; Georgescu-Roegen'e göre sınırsız maddi büyümenin fiziksel engeli.", "n": 1}, {"k": "Esnek birikim (post-Fordizm)", "d": "1970'lerden itibaren yaygınlaşan, küçük ölçekli, esnek, taşerona ve kısa dönemli istihdama dayalı üretim ve birikim düzeni.", "n": 3}, {"k": "Eşik nüfus", "d": "Bir mal ya da hizmetin ayakta kalabilmesi için gereken en az müşteri sayısı (Christaller).", "n": 2}, {"k": "FIRE", "d": "Finans, sigortacılık ve gayrimenkul (Finance, Insurance, Real Estate) sektörlerinin kısaltması; küresel kentlerin öncü sektörleri.", "n": 3}, {"k": "Fırsat maliyeti", "d": "Bir seçim yapıldığında vazgeçilen en iyi alternatifin değeri.", "n": 3}, {"k": "Fordizm", "d": "Montaj hattında standart malların kitlesel üretimine ve kitlesel tüketime dayanan, refah devletiyle eşlenik üretim ve birikim düzeni.", "n": 3}, {"k": "Geri tepme etkisi (Jevons paradoksu)", "d": "Verimlilik artışının tüketimi artırarak tasarrufu kısmen ya da tamamen ortadan kaldırması.", "n": 1}, {"k": "Gezegensel sınırlar", "d": "Dünya sisteminin insanlık için güvenli işleyiş alanını tanımlayan dokuz ekolojik eşik (Rockström vd., 2009).", "n": 1}, {"k": "GSYH (Gayrisafi Yurt İçi Hasıla)", "d": "Bir ekonomide belirli bir dönemde üretilen nihai mal ve hizmetlerin toplam değeri; üretim değerinden ara mallar düşülerek bulunur.", "n": 1}, {"k": "Hava hakkı / imar hakkı aktarımı", "d": "Bir parselde kullanılmayan yapılaşma hakkının başka bir parsele satılması ya da aktarılması.", "n": 3}, {"k": "İnsani Gelişme Endeksi (İGE)", "d": "Sağlık, eğitim ve gelir boyutlarını birleştiren UNDP endeksi.", "n": 1}, {"k": "İthal ikamesi", "d": "İthal edilen malların yurt içinde üretilmesini koruma ve teşviklerle destekleyen kalkınma stratejisi.", "n": 3}, {"k": "Kademelenme", "d": "Her planın bir üst ölçekli planın kararlarına uygun olması ilkesi.", "n": 1}, {"k": "Kamu malı", "d": "Kullanımından kimsenin dışlanamadığı ve bir kişinin kullanımının diğerininkini azaltmadığı mal; piyasa yeterince üretmez.", "n": 3}, {"k": "Kentleşme ekonomileri", "d": "Farklı sektörlerin bir arada bulunmasından, yani kentin büyüklüğü ve çeşitliliğinden doğan avantajlar (Jacobs).", "n": 2}, {"k": "Kentsel büyüme makinesi", "d": "Arsa sahipleri, geliştiriciler, yerel yönetim ve medyanın arazi değeri artışı hedefi etrafında oluşturduğu koalisyon (Molotch, 1976).", "n": 1}, {"k": "Kentsel büyüme sınırı", "d": "Kentsel gelişmenin belirli bir hattın dışına taşmasını sınırlayan planlama aracı (ör. Portland).", "n": 1}, {"k": "Kentsel girişimcilik", "d": "Kent yönetiminin hizmet sunmaktan yatırım çekmeye ve kenti pazarlamaya yönelmesi (Harvey, 1989).", "n": 3}, {"k": "Kentsel rant", "d": "Arazinin konumundan, erişilebilirliğinden ve üzerindeki yapılaşma haklarından doğan, emek harcanmadan elde edilen gelir ya da değer.", "n": 3}, {"k": "Kompakt kent", "d": "Yeterli yoğunluklu, karma kullanımlı, yürünebilir ve toplu taşıma odaklı kent modeli.", "n": 1}, {"k": "Kuznets eğrisi", "d": "Gelir eşitsizliğinin kalkınmanın ilk aşamalarında artıp sonra azaldığını öne süren ters-U biçimli ilişki (Kuznets, 1955).", "n": 1}, {"k": "Küçülen kentler (shrinking cities)", "d": "Nüfus ve ekonomik faaliyet kaybeden kentler; küçülme (degrowth) ile karıştırılmamalıdır.", "n": 1}, {"k": "Küçülme (degrowth)", "d": "GSYH artışını merkeze alan politikalardan planlı, demokratik ve gönüllü uzaklaşma; büyüme olmadan refahın artırılması.", "n": 1}, {"k": "Küresel kent", "d": "Küresel ekonominin emir ve kontrol işlevlerinin ve ileri üretici hizmetlerin yoğunlaştığı kent (Sassen, 1991).", "n": 3}, {"k": "Lokasyon rantı", "d": "Bir arazinin pazara uzaklığına bağlı olarak sağladığı net gelir: LR = Y(P − C) − Y·T·D (von Thünen).", "n": 2}, {"k": "Malzeme endeksi", "d": "Yerel hammadde ağırlığının ürün ağırlığına oranı; 1'den büyükse fabrika hammaddeye, küçükse pazara yönelir (Weber).", "n": 2}, {"k": "Menzil", "d": "Tüketicinin bir mal ya da hizmet için gitmeyi göze aldığı en uzak mesafe (Christaller).", "n": 2}, {"k": "Merkezi iş alanı (MİA)", "d": "Kentte işyerlerinin, ticaretin ve hizmetlerin en yoğun toplandığı merkez.", "n": 2}, {"k": "Merkezi yerler kuramı", "d": "Yerleşmelerin, sundukları hizmetlerin eşik ve menziline göre hiyerarşik ve düzenli dağıldığını açıklayan kuram (Christaller, 1933).", "n": 2}, {"k": "Metasızlaştırma", "d": "Sağlık, eğitim, su gibi alanların alınıp satılan meta olmaktan çıkarılması.", "n": 1}, {"k": "Minimum farklılaşma (Hotelling)", "d": "Rakip satıcıların pazar payı için birbirine yaklaşarak yan yana yerleşme eğilimi.", "n": 2}, {"k": "Müşterekler (commons)", "d": "Ortak kullanıma açık, topluluklarca yönetilen kaynaklar (su, orman, park, kıyı, kütüphane).", "n": 1}, {"k": "Neoliberal şehircilik", "d": "Kentlerin yatırım ortamı ve kâr kaynağı olarak görüldüğü, planlamanın piyasa odaklı hale geldiği şehircilik anlayışı.", "n": 1}, {"k": "Olanak (amenity)", "d": "Bir konumu yaşamak için çekici kılan, piyasada doğrudan alınıp satılmayan özellikler: tarihî doku, manzara, kültür, park.", "n": 2}, {"k": "Optimum kent büyüklüğü", "d": "Kişi başına net faydanın en yüksek olduğu varsayılan kent nüfusu; tek bir optimumun varlığı tartışmalıdır.", "n": 1}, {"k": "Piyasa başarısızlığı", "d": "Piyasanın kaynakları toplumsal açıdan etkin ya da adil dağıtamadığı durumlar (kamu malları, dışsallıklar, eksik bilgi, tekel).", "n": 3}, {"k": "Refah devleti", "d": "Ekonomik büyümenin yanı sıra sosyal adaleti ve toplumsal refahı hedefleyen devlet modeli.", "n": 1}, {"k": "Simit ekonomisi (doughnut)", "d": "Ekonominin sosyal taban ile ekolojik tavan arasındaki güvenli alanda kalmasını ölçüt alan yaklaşım (Raworth, 2017).", "n": 1}, {"k": "Soylulaşma (gentrification)", "d": "Bir alanın daha yüksek gelirli gruplarca yeniden yerleşilmesi ve düşük gelirli sakinlerin yerinden edilmesi.", "n": 1}, {"k": "Teklif rantı (bid-rent)", "d": "Bir kullanıcının her mesafede bir arazi parçası için ödemeye razı olduğu en yüksek rant; eğrilerin kesişimi arazi kullanımını belirler (Alonso, 1964).", "n": 2}, {"k": "Turistleşme (touristification)", "d": "Bir kentin ya da mahallenin ekonomisinin ve konut stokunun turizme göre yeniden biçimlenmesi.", "n": 3}, {"k": "Yerelleşme ekonomileri", "d": "Aynı sektördeki firmaların bir arada bulunmasından doğan avantajlar (ortak işgücü havuzu, tedarikçiler, bilgi).", "n": 2}, {"k": "Yığılma ekonomileri", "d": "Firma ve insanların mekânda bir araya gelmesinden doğan verimlilik avantajları (Marshall, 1890).", "n": 2}, {"k": "Yönetişim", "d": "Devletin yanı sıra özel sektör ve sivil toplumun da katıldığı çok aktörlü karar alma süreci.", "n": 3}];
+var secs=[].slice.call(document.querySelectorAll('.chapter'));
+var order=secs.map(function(s){return s.dataset.sec});
+var nav=document.getElementById('nav');
+var norm=function(s){return s.toLocaleLowerCase('tr').replace(/\s*\(.*?\)\s*/g,' ').replace(/[“”"':.,;]/g,'').replace(/\s+/g,' ').trim()};
+
+// tabloları kaydırılabilir kaba sar
+[].forEach.call(document.querySelectorAll('.chapter table'),function(t){var w=document.createElement('div');w.className='tw';t.parentNode.insertBefore(w,t);w.appendChild(t)});
+
+// pafta başlık kutusu + gezinme
+secs.forEach(function(s,i){
+  var lab=s.dataset.label, sub=s.dataset.sub;
+  if(/^Ders/.test(lab)){
+    var tb=document.createElement('div');tb.className='titleblock';
+    tb.innerHTML='<div><em>Ders</em><strong>PLN 217</strong></div><div><em>Oturum</em><strong>'+lab+'</strong></div><div><em>Konu</em><strong>'+sub+'</strong></div><div><em>Pafta</em><strong>'+(i)+' / 3</strong></div>';
+    s.insertBefore(tb,s.firstChild);
+  }
+  var li=document.createElement('li');
+  li.innerHTML='<a class="sec" href="#'+s.dataset.sec+'" data-go="'+s.dataset.sec+'"><small>'+(/^Ders/.test(lab)?lab:'')+'</small><span>'+(/^Ders/.test(lab)?sub:lab)+'</span></a>';
+  var heads=s.querySelectorAll('h2');
+  if(heads.length&&s.dataset.sec!=='sozluk'){
+    var ul=document.createElement('ul');ul.className='subtoc';ul.hidden=true;
+    [].forEach.call(heads,function(h){var a=document.createElement('a');a.href='#'+s.dataset.sec;a.textContent=h.textContent;a.addEventListener('click',function(e){e.preventDefault();show(s.dataset.sec,true);h.scrollIntoView();closeNav()});var l=document.createElement('li');l.appendChild(a);ul.appendChild(l)});
+    li.appendChild(ul);
+  }
+  nav.appendChild(li);
+  var pg=document.createElement('div');pg.className='pager';
+  if(i>0)pg.innerHTML+='<a href="#'+order[i-1]+'"><small>Önceki</small><span>'+navName(secs[i-1])+'</span></a>';
+  if(i<secs.length-1)pg.innerHTML+='<a class="nx" href="#'+order[i+1]+'"><small>Sonraki</small><span>'+navName(secs[i+1])+'</span></a>';
+  s.appendChild(pg);
+});
+function navName(s){return /^Ders/.test(s.dataset.label)?s.dataset.label+' · '+s.dataset.sub:s.dataset.label}
+
+function show(id,keep){
+  if(order.indexOf(id)<0)id='giris';
+  secs.forEach(function(s){s.hidden=s.dataset.sec!==id});
+  [].forEach.call(nav.children,function(li){var a=li.querySelector('a.sec');var on=a.dataset.go===id;a.classList.toggle('on',on);var u=li.querySelector('.subtoc');if(u)u.hidden=!on});
+  var cur=document.getElementById('sec-'+id);document.getElementById('topt').textContent=navName(cur);
+  if(!keep)window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',function(){show(location.hash.slice(1));closeNav()});
+show(location.hash.slice(1));
+
+// pandoc iç bağlantıları (#ders-1--...) bölümler arasında çalışsın
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+  var h=a.getAttribute('href').slice(1);var el=document.getElementById(h);
+  if(el&&!el.classList.contains('chapter')&&h.indexOf('--')>0){e.preventDefault();show(h.split('--')[0],true);el.scrollIntoView()}
+});
+
+// mobil menü
+var menu=document.getElementById('menu');
+function closeNav(){document.body.classList.remove('nav-open');menu.setAttribute('aria-expanded','false')}
+menu.addEventListener('click',function(){var o=document.body.classList.toggle('nav-open');menu.setAttribute('aria-expanded',o?'true':'false')});
+document.getElementById('main').addEventListener('click',function(){if(document.body.classList.contains('nav-open'))closeNav()});
+
+// tema
+document.getElementById('theme').addEventListener('click',function(){
+  var r=document.documentElement,cur=r.getAttribute('data-theme');
+  var dark=cur?cur==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  r.setAttribute('data-theme',dark?'light':'dark');
+  try{localStorage.setItem('pln217-theme',dark?'light':'dark')}catch(_){}
+});
+try{var t=localStorage.getItem('pln217-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(_){}
+
+// sözlük: kalın kavramları eşleştir
+var idx={};GLOSS.forEach(function(g,i){idx[norm(g.k)]=i;var m=g.k.match(/\((.*?)\)/);if(m)idx[norm(m[1])]=i});
+var tip=null;
+function hideTip(){if(tip){tip.remove();tip=null}}
+[].forEach.call(document.querySelectorAll('.chapter:not(#sec-sozluk):not(#sec-kaynakca) strong'),function(b){
+  var key=norm(b.textContent),i=idx[key];
+  if(i===undefined){for(var k in idx){if(k.length>5&&key.indexOf(k.slice(0,-2))===0&&key.length<=k.length+6){i=idx[k];break}}}
+  if(i===undefined)return;
+  b.classList.add('term');b.tabIndex=0;b.dataset.g=i;
+});
+function openTip(b){
+  hideTip();var g=GLOSS[+b.dataset.g];tip=document.createElement('div');tip.className='tip';tip.setAttribute('role','tooltip');
+  tip.innerHTML='<b></b><span></span> <a href="#sozluk">Sözlükte aç</a>';tip.querySelector('b').textContent=g.k;tip.querySelector('span').textContent=g.d;
+  tip.querySelector('a').addEventListener('click',function(){pending=g.k});
+  document.body.appendChild(tip);var r=b.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+  var x=Math.min(Math.max(16,r.left),innerWidth-tw-16),y=r.bottom+8;if(y+th>innerHeight-8)y=r.top-th-8;tip.style.left=x+'px';tip.style.top=Math.max(8,y)+'px';
+}
+var pending=null;
+document.addEventListener('mouseover',function(e){var b=e.target.closest&&e.target.closest('strong.term');if(b)openTip(b)});
+document.addEventListener('mouseout',function(e){var b=e.target.closest&&e.target.closest('strong.term');if(b&&!(e.relatedTarget&&tip&&tip.contains(e.relatedTarget)))setTimeout(function(){if(tip&&!tip.matches(':hover'))hideTip()},250)});
+document.addEventListener('focusin',function(e){if(e.target.matches&&e.target.matches('strong.term'))openTip(e.target)});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('strong.term');if(b){openTip(b);return}if(tip&&!tip.contains(e.target))hideTip()});
+addEventListener('scroll',hideTip,{passive:true});
+
+// sözlük listesi
+var gq=document.getElementById('gq'),gl=document.getElementById('glist'),gc=document.getElementById('gcount'),ders=0;
+var sorted=GLOSS.slice().sort(function(a,b){return a.k.localeCompare(b.k,'tr')});
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function hl(s,q){s=esc(s);if(!q)return s;var i=s.toLocaleLowerCase('tr').indexOf(q);return i<0?s:s.slice(0,i)+'<mark>'+s.slice(i,i+q.length)+'</mark>'+s.slice(i+q.length)}
+function renderG(){
+  var q=gq.value.trim().toLocaleLowerCase('tr');var n=0,out='';
+  sorted.forEach(function(g){
+    if(ders&&g.n!==ders)return;
+    if(q&&(g.k+' '+g.d).toLocaleLowerCase('tr').indexOf(q)<0)return;
+    n++;out+='<div class="g" data-k="'+esc(g.k)+'"><dt>'+hl(g.k,q)+'</dt><span class="badge">Ders '+g.n+'</span><dd>'+hl(g.d,q)+'</dd></div>';
+  });
+  gl.innerHTML=out||'<p>Bu aramaya uyan kavram yok. Daha kısa bir sözcük deneyin ya da "Tümü"nü seçin.</p>';
+  gc.textContent=n+' kavram'+(ders?' · Ders '+ders:'')+(q?' · "'+gq.value.trim()+'"':'');
+}
+gq.addEventListener('input',renderG);
+[].forEach.call(document.querySelectorAll('.chip'),function(c){c.addEventListener('click',function(){ders=+c.dataset.n;[].forEach.call(document.querySelectorAll('.chip'),function(x){x.classList.toggle('on',x===c)});renderG()})});
+renderG();
+window.addEventListener('hashchange',function(){if(location.hash==='#sozluk'&&pending){gq.value='';ders=0;renderG();var el=[].filter.call(gl.children,function(d){return d.dataset.k===pending})[0];if(el){el.classList.add('flash');el.scrollIntoView({block:'center'})}pending=null}});
+
+// görsel büyütme
+document.addEventListener('click',function(e){
+  if(e.target.matches&&e.target.matches('figure img')){var lb=document.createElement('div');lb.className='lb';lb.innerHTML='<img alt="">';lb.firstChild.src=e.target.src;lb.firstChild.alt=e.target.alt;lb.addEventListener('click',function(){lb.remove()});document.body.appendChild(lb)}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var lb=document.querySelector('.lb');if(lb)lb.remove();hideTip();closeNav()}});
+})();
+</script>
+
+</body>
+</html>
